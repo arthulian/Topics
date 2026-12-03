@@ -349,6 +349,13 @@
 .cvs-items b{color:var(--text);font-weight:600}
 .cvs-items .cvs-tag{margin:0 6px 0 0;vertical-align:1px}
 .cvs-res mark,.cvs-items mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.gp-page{margin:14px 2px 0;background:var(--card-bg,var(--surface));border:1px solid var(--border-color,var(--border));border-radius:10px;padding:12px 16px}
+.gp-page[hidden]{display:none}
+.gp-page .gp-h{margin:8px 0 2px;font-weight:700}
+.gp-page .gp-sub{margin:8px 0 2px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted,var(--muted))}
+.gp-page .gp-s{margin:4px 0 8px;color:var(--text-muted,var(--muted));font-size:.9rem}
+.gp-page mark{background:color-mix(in srgb,var(--primary,var(--accent)) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+section.category.gp-hide{display:none}
 @media (max-width:560px){.cvs-head{padding:18px 16px 4px}.cvs-head h2{font-size:1.2rem}.cvs-body{padding:10px 16px 16px}}
   </style>
 <style id="topics-nav-style">
@@ -361,10 +368,10 @@
 @media (max-width:600px){#topics-nav .tn-in{padding:.4rem .6rem}#topics-nav .tn-home{width:100%;margin:.3rem 0 1.6rem .6rem;padding:.35rem 0}}
 @media print{#topics-nav{display:none}}
 </style></head>
-<body><nav id="topics-nav" aria-label="Internal Links pages"><div class="tn-in"><a class="tn-home" href="../">Internal Links</a><a class="tn-l" href="../Reading-List/">Wikipedia</a><a class="tn-l" href="../List/" aria-current="page">Grokipedia</a><a class="tn-l" href="../Ethics-Outline/index.html">Ethics Outline</a><a class="tn-l" href="../complete-virtue/">Complete Virtue</a></div></nav>
+<body><nav id="topics-nav" aria-label="Internal Links pages"><div class="tn-in"><a class="tn-home" href="https://home.auroraash12.chatgpt.site/">Internal Links</a><a class="tn-l" href="https://reading-list.auroraash12.chatgpt.site/">Wiki Topics</a><a class="tn-l" href="https://list.auroraash12.chatgpt.site/" aria-current="page">Grokp Topics</a><a class="tn-l" href="https://ethics-outline.auroraash12.chatgpt.site/">Ethics Outline</a><a class="tn-l" href="https://complete-virtue.auroraash12.chatgpt.site/">CV Wikipedia</a><a class="tn-l" href="https://gods-family.auroraash12.chatgpt.site/">God's Family</a><a class="tn-l" href="https://complete-virtue-grokipedia.auroraash12.chatgpt.site/">CV Grokipedia</a></div></nav>
   <div class="container">
     <header>
-      <h1>Topics</h1>
+      <h1>Grokp Topics</h1>
       <button class="theme-toggle" id="themeToggle">Light Mode</button>
     </header>
 
@@ -685,11 +692,17 @@
         <button class="toggle" type="button" aria-expanded="true" aria-controls="boundaries-law-dependency-body">
           <span class="chev" aria-hidden="true"></span>
           <span class="cat-name">Misc.</span>
-          <span class="section-count">4</span>
+          <span class="section-count">5</span>
         </button>
       </h2>
       <div class="collapsible" id="boundaries-law-dependency-body">
         <div class="grid">
+          <div class="card" data-source="political">
+            <div>
+              <div class="card-title"><a href="https://grokipedia.com/page/Negative_liberty">Negative Liberty</a>. <span class="card-desc">Freedom from interference by others.</span></div>
+            </div>
+          </div>
+
           <div class="card" data-source="political">
             <div>
               <div class="card-title"><a href="https://grokipedia.com/page/Rule_of_law">Rule of Law</a>. <span class="card-desc">No one is above the law.</span></div>
@@ -806,29 +819,29 @@
       }
     });
   </script>
+<script src="../morph.js"></script>
 <script>
 /* Grokipedia linked-article search (data loads on first use) */
 var CVS=(function(){
   "use strict";
   function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-  function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
   /* Stopwords never match or highlight on their own; they only count inside a whole-phrase match */
   var STOP={};("a an the and or nor but so yet of in on at to for by with from as into onto over under about above below between among through during before after against without within upon via than that this these those it its is are was were be been being am do does did has have had not no i me my we us our you your he him his she her they them their what which who whom whose if then there here when where why how all any each also very just can could will would shall should may might must").split(" ").forEach(function(w){STOP[w]=1;});
-  var PH=null;
-  function phraseOf(q){var w=q.toLowerCase().trim().split(/\s+/).filter(Boolean);return w.length>1?new RegExp("(?<![\\p{L}\\p{N}])"+w.map(escRe).join("\\s+")+"(?![\\p{L}\\p{N}])","iu"):null;}
-  function terms(q){var seen={},out=[];PH=null;q.toLowerCase().trim().split(/\s+/).forEach(function(w){if(w&&!STOP[w]&&!seen[w]){seen[w]=1;out.push(w);}});if(out.length)PH=phraseOf(q);return out;}
+  var PARTS=null;
+  function terms(q){var seen={},out=[];PARTS=Morph.phraseParts(q,function(w){return !!STOP[w];});q.toLowerCase().trim().split(/\s+/).forEach(function(w){if(w&&!STOP[w]&&!seen[w]){seen[w]=1;out.push(w);}});return out;}
   function onlyStop(q){return q.trim()!==""&&!terms(q).length;}
-  function mkRe(ws){var alts=ws.map(escRe).sort(function(x,y){return y.length-x.length;});if(PH)alts.unshift(PH.source.replace(/^\(\?<!\[\\p\{L\}\\p\{N\}\]\)/,"").replace(/\(\?!\[\\p\{L\}\\p\{N\}\]\)$/,""));return new RegExp("(?<![\\p{L}\\p{N}])("+alts.join("|")+")","giu");}
-  function wordRe(w,f){return new RegExp("(?<![\\p{L}\\p{N}])"+escRe(w),f||"iu");}
-  function count(re,s){var m=s.match(new RegExp(re.source,"giu"));return m?m.length:0;}
+  function qmaps(ws){return Morph.mapsFor(ws);}
   function byTitle(x,y){return x.a.title.localeCompare(y.a.title);}
   function search(arts,q){
-    var ws=terms(q),res=[];
+    var ws=terms(q),res=[],maps=qmaps(ws);
     if(!ws.length)return arts.map(function(a){return{a:a,inTitle:false,score:0};}).sort(byTitle);
     arts.forEach(function(a){
-      var hay=a.title+"\n"+a.summary+"\n"+a.text,ok=true,tHits=0,hits=0,ph=!!(PH&&PH.test(hay));
-      for(var i=0;i<ws.length;i++){var re=wordRe(ws[i]);if(!re.test(hay)){ok=false;if(!ph)break;continue;}
-        if(re.test(a.title))tHits++;hits+=count(re,a.summary)*3+count(re,a.text);}
+      var ix=Morph.prepareArticle(a),ok=true,tHits=0,hits=0,ph=Morph.hasPhrase(ix.all,PARTS)>=0,i;
+      for(i=0;i<maps.length;i++){
+        if(!Morph.anyHit(ix.all,maps[i])){ok=false;if(!ph)break;continue;}
+        if(Morph.anyHit(ix.title,maps[i]))tHits++;
+        hits+=Morph.countHits(ix.summary,maps[i])*3+Morph.countHits(ix.text,maps[i]);
+      }
       if(ok||ph)res.push({a:a,inTitle:tHits>0,score:(ph?1e9:0)+tHits*100000+hits});
     });
     return res.sort(function(x,y){return y.score-x.score||byTitle(x,y);});
@@ -836,39 +849,47 @@ var CVS=(function(){
   function snippet(a,ws,len){
     len=len||240;
     if(!ws.length)return esc(a.summary.length>len?a.summary.slice(0,len).replace(/\s+\S*$/,"")+"…":a.summary);
-    var src=null,pos=-1;
-    if(PH)[a.summary,a.text].some(function(s){var m=PH.exec(s);if(m){src=s;pos=m.index;}return !!src;});
-    if(!src)[a.summary,a.text].some(function(s){ws.forEach(function(w){var m=wordRe(w).exec(s);if(m&&(pos<0||m.index<pos)){src=s;pos=m.index;}});return !!src;});
-    if(!src){src=a.summary;pos=0;}
+    var ix=Morph.prepareArticle(a),maps=qmaps(ws),src=null,pos=-1;
+    function locate(tokens){
+      var at=Morph.hasPhrase(tokens,PARTS);
+      if(at>=0)return tokens[at].start;
+      var i,j;
+      for(i=0;i<tokens.length;i++)for(j=0;j<maps.length;j++)if(Morph.tokenHit(tokens[i],maps[j]))return tokens[i].start;
+      return -1;
+    }
+    pos=locate(ix.summary);
+    if(pos>=0)src=a.summary;
+    if(pos<0){pos=locate(ix.text);if(pos>=0)src=a.text;}
+    if(!src){src=a.summary||"";pos=0;}
     var st=Math.max(0,pos-80),en=Math.min(src.length,st+len);
     if(st>0)st=src.indexOf(" ",st)+1||st;
     if(en<src.length){var sp=src.lastIndexOf(" ",en);if(sp>pos)en=sp;}
     var piece=src.slice(st,en).replace(/\n+/g," ");
-    var re=mkRe(ws);
-    var out="",last=0,m;
-    while((m=re.exec(piece))){out+=esc(piece.slice(last,m.index))+"<mark>"+esc(m[0])+"</mark>";last=m.index+m[0].length;}
-    out+=esc(piece.slice(last));
-    return (st>0?"…":"")+out+(en<src.length?"…":"");
+    return (st>0?"…":"")+Morph.mark(piece,maps,PARTS,esc)+(en<src.length?"…":"");
   }
   var CATS=[["coined_terms","Coined term"],["concepts","Concept"],["axioms","Axiom"],["principles","Principle"],["methods","Method"],["theories","Theory"],["frameworks","Framework"]];
   var CATN={};CATS.forEach(function(c){CATN[c[0]]=c[1];});
   function hl(s,ws){
     if(!ws.length)return esc(s);
-    var re=mkRe(ws),out="",last=0,m;
-    while((m=re.exec(s))){out+=esc(s.slice(last,m.index))+"<mark>"+esc(m[0])+"</mark>";last=m.index+m[0].length;}
-    return out+esc(s.slice(last));
+    return Morph.mark(s,qmaps(ws),PARTS,esc);
   }
   /* Concept search: every word must start a word in the item's name or note (or the article title) */
   function searchConcepts(con,q,cat){
-    var ws=terms(q),groups=[],n=0;
+    var ws=terms(q),groups=[],n=0,maps=qmaps(ws);
+    Morph.prepareConcepts(con,CATS.map(function(c){return c[0];}));
     con.forEach(function(a){
       var items=[],aScore=0;
       CATS.forEach(function(c){
         if(cat!=="all"&&cat!==c[0])return;
         (a[c[0]]||[]).forEach(function(it){
-          var ok=true,sc=0,ph=PH?(PH.test(it.name)?2000:(PH.test(it.note)?1000:0)):0;
-          for(var i=0;i<ws.length;i++){var re=wordRe(ws[i]);
-            if(re.test(it.name))sc+=10;else if(re.test(it.note))sc+=1;else if(re.test(a.title))sc+=0.5;else{ok=false;break;}}
+          var ok=true,sc=0,ph=0,i;
+          if(PARTS){if(Morph.hasPhrase(it._ix.name,PARTS)>=0)ph=2000;else if(Morph.hasPhrase(it._ix.note,PARTS)>=0)ph=1000;}
+          for(i=0;i<maps.length;i++){
+            if(Morph.anyHit(it._ix.name,maps[i]))sc+=10;
+            else if(Morph.anyHit(it._ix.note,maps[i]))sc+=1;
+            else if(Morph.anyHit(a._titleIx,maps[i]))sc+=0.5;
+            else{ok=false;break;}
+          }
           if(ph){ok=true;sc+=ph;}
           if(ok){items.push({c:c[0],it:it,score:sc});if(sc>aScore)aScore=sc;}
         });
@@ -883,14 +904,16 @@ var CVS=(function(){
 
   var input=document.getElementById("cvq"),list=document.getElementById("cvRes"),status=document.getElementById("cvStatus"),more=document.getElementById("cvMore");
   var conList=document.getElementById("cvCon"),conH=document.getElementById("cvConH"),conMore=document.getElementById("cvConMore"),resH=document.getElementById("cvResH"),chips=document.getElementById("cvChips");
+  var pageBox=document.createElement("div");pageBox.className="gp-page";pageBox.hidden=true;
+  if(conH)conH.parentNode.insertBefore(pageBox,conH);
   if(!input)return api;
-  var ARTS=null,CON=null,loading=null,LIMIT=25,GLIMIT=8,showAll=false,showAllCon=false,cat="all",timer;
+  var ARTS=null,CON=null,loading=null,ready=false,LIMIT=25,GLIMIT=8,showAll=false,showAllCon=false,cat="all",timer;
   function load(){
     if(!loading){status.textContent="Loading articles…";
       loading=Promise.all([
-        fetch("gp-articles.json").then(function(r){if(!r.ok)throw 0;return r.json();}),
-        fetch("gp-concepts.json").then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;})
-      ]).then(function(d){ARTS=d[0];CON=d[1];countChips();render();})
+        fetch("./gp-articles.json").then(function(r){if(!r.ok)throw 0;return r.json();}),
+        fetch("./gp-concepts.json").then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;})
+      ]).then(function(d){ARTS=d[0];CON=d[1];Morph.prepareAll(ARTS,CON,CATS.map(function(c){return c[0];}),function(){ready=true;countChips();render();});})
         .catch(function(){loading=null;status.textContent="Could not load the article index. Please try again.";});}
     return loading;
   }
@@ -914,21 +937,84 @@ var CVS=(function(){
     conMore.hidden=!(r.groups.length>g.length);conMore.textContent="Show all "+r.groups.length+" articles";
     return r;
   }
+  function litRe(w,end){return new RegExp("(?<![\\p{L}\\p{N}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(end?"(?![\\p{L}\\p{N}])":""),"iu");}
+  function keysHit(text,w){var tokens=Morph.analyze(text),ks=Morph.keys(w),set={},i,j,tk;for(i=0;i<ks.length;i++)set[ks[i]]=1;for(i=0;i<tokens.length;i++){tk=tokens[i].keys;for(j=0;j<tk.length;j++)if(set[tk[j]])return true;}return false;}
+  function pageHit(t,ws){var i;for(i=0;i<ws.length;i++){if(litRe(ws[i],true).test(t)||keysHit(t,ws[i]))return true;}return false;}
+  function pageCount(t,ws,maps){var n=Morph.hitCount(t,maps),lit=0,i,m;for(i=0;i<ws.length;i++){m=t.match(new RegExp(litRe(ws[i],true).source,"giu"));if(m)lit+=m.length;}return Math.max(n,lit);}
+  function pageMark(t,ws,maps){var ranges=[],i,re,m;for(i=0;i<ws.length;i++){re=new RegExp(litRe(ws[i],true).source,"giu");while((m=re.exec(t))){ranges.push([m.index,m.index+m[0].length]);if(m.index===re.lastIndex)re.lastIndex++;}}Morph.analyze(t).forEach(function(tok){for(var j=0;j<maps.length;j++)if(Morph.tokenHit(tok,maps[j])){ranges.push([tok.start,tok.end]);break;}});ranges.sort(function(a,b){return a[0]-b[0];});var out="",last=0;for(i=0;i<ranges.length;i++){if(ranges[i][0]<last)continue;out+=esc(t.slice(last,ranges[i][0]))+"<mark>"+esc(t.slice(ranges[i][0],ranges[i][1]))+"</mark>";last=ranges[i][1];}return out+esc(t.slice(last));}
+  function pageClear(){document.querySelectorAll("section.category").forEach(function(s){s.classList.remove("gp-hide");});pageBox.hidden=true;pageBox.innerHTML="";}
+  function cardTitle(card){var a=card.querySelector(".card-title a");if(a)return a.textContent.replace(/\s+/g," ").trim();var el=card.querySelector(".card-title");if(!el)return "";var c=el.cloneNode(true);c.querySelectorAll(".card-desc").forEach(function(x){x.remove();});return c.textContent.replace(/\s+/g," ").replace(/\.\s*$/,"").trim();}
+  function cardSentences(card){var out=[];card.querySelectorAll(".card-desc").forEach(function(el){el.textContent.replace(/\s+/g," ").trim().split(/(?<=[.!?])\s+/).filter(Boolean).forEach(function(s){out.push(s);});});return out;}
+  /* Two levels only. A category heading wins and shows that heading plus the entry titles under it, not their descriptions. Otherwise show matching entry titles (with the first sentence) and matching description sentences together. Does not block article search. */
+  function pageApply(ws){
+    pageClear();
+    if(!ws.length)return;
+    var maps=qmaps(ws),heads=[],lines=[],secs=document.querySelectorAll("section.category");
+    secs.forEach(function(sec){
+      var name=sec.querySelector(".cat-name"),t=name?name.textContent.replace(/\s+/g," ").trim():"";
+      if(!(t&&pageHit(t,ws)))return;
+      var block={t:t,titles:[]};
+      sec.querySelectorAll(".card").forEach(function(card){var title=cardTitle(card);if(title)block.titles.push(title);});
+      heads.push(block);
+    });
+    var msg="";
+    if(heads.length){
+      var hits=0;
+      heads.forEach(function(b){
+        hits+=pageCount(b.t,ws,maps);
+        lines.push({t:b.t,h:2});
+        b.titles.forEach(function(title){hits+=pageCount(title,ws,maps);lines.push({t:title,h:3});});
+      });
+      msg="On this page: "+hits+" match"+(hits===1?"":"es")+" in "+heads.length+" heading"+(heads.length===1?"":"s");
+    }else{
+      var titleN=0,sentN=0,sentHits=0;
+      secs.forEach(function(sec){
+        sec.querySelectorAll(".card").forEach(function(card){
+          var title=cardTitle(card),sents=cardSentences(card),titleHit=!!(title&&pageHit(title,ws));
+          if(titleHit){
+            titleN++;
+            lines.push({t:title,h:3});
+            if(sents.length)lines.push({t:sents[0],h:0});
+            sents.slice(1).forEach(function(sent){if(!pageHit(sent,ws))return;sentN++;sentHits+=pageCount(sent,ws,maps);lines.push({t:sent,h:0});});
+          }else sents.forEach(function(sent){if(!pageHit(sent,ws))return;sentN++;sentHits+=pageCount(sent,ws,maps);lines.push({t:sent,h:0});});
+        });
+      });
+      if(!lines.length){pageClear();return;}
+      var bits=[];
+      if(titleN)bits.push(titleN+" title match"+(titleN===1?"":"es")+": title and first sentence shown");
+      if(sentN)bits.push(sentHits+" match"+(sentHits===1?"":"es")+" in "+sentN+" sentence"+(sentN===1?"":"s"));
+      msg="On this page: "+bits.join(", and ");
+    }
+    secs.forEach(function(s){s.classList.add("gp-hide");});
+    pageBox.hidden=false;
+    pageBox.innerHTML='<p class="cvs-sub" style="margin:0">'+msg+"</p>"+lines.map(function(x){var html=pageMark(x.t,ws,maps);return x.h===2?'<p class="gp-h">'+html+"</p>":x.h===3?'<p class="gp-sub">'+html+"</p>":'<p class="gp-s">'+html+"</p>";}).join("");
+  }
   function render(){
-    if(!ARTS)return;
     if(onlyStop(input.value)){
+      pageClear();
       list.hidden=true;list.innerHTML="";more.hidden=true;resH.hidden=true;
       conH.hidden=conMore.hidden=true;conList.hidden=false;conList.innerHTML='<li><p>No results.</p></li>';
       status.textContent="0 results";return;}
     var ws=terms(input.value);
+    if(!ws.length){
+      pageClear();
+      if(cat!=="all"){
+        if(!ready){status.textContent="Loading articles…";return;}
+        list.hidden=true;list.innerHTML="";more.hidden=true;resH.hidden=true;
+        var rc0=renderConcepts(ws);
+        status.textContent=rc0?("Browsing "+conH.textContent.split(" — ")[0].toLowerCase()+". Type to narrow."):"Could not load the extracted ideas.";
+        return;
+      }
+      list.hidden=true;list.innerHTML="";resH.hidden=true;conH.hidden=conList.hidden=conMore.hidden=true;conList.innerHTML="";more.hidden=true;status.textContent="";return;}
+    pageApply(ws);
+    if(!ready){status.textContent="Loading articles…";return;}
     if(cat!=="all"){
       list.hidden=true;list.innerHTML="";more.hidden=true;resH.hidden=true;
       var rc=renderConcepts(ws);
       status.textContent=rc?(ws.length?"Searching "+conH.textContent.split(" — ")[0].toLowerCase()+" only.":"Browsing "+conH.textContent.split(" — ")[0].toLowerCase()+". Type to narrow."):"Could not load the extracted ideas.";
       return;
     }
-    if(!ws.length){list.hidden=true;list.innerHTML="";resH.hidden=true;conH.hidden=conList.hidden=conMore.hidden=true;conList.innerHTML="";more.hidden=true;status.textContent="";return;}
-if      (ws.length)renderConcepts(ws);else{conH.hidden=conList.hidden=conMore.hidden=true;}
+    if(ws.length)renderConcepts(ws);else{conH.hidden=conList.hidden=conMore.hidden=true;}
     var r=search(ARTS,input.value),shown=showAll?r:r.slice(0,LIMIT);
     status.textContent=r.length+" of "+ARTS.length+" articles match"+(r.length>shown.length?" (showing "+shown.length+")":"");
     list.hidden=false;resH.hidden=!ws.length;resH.textContent="Articles — "+r.length;
@@ -948,7 +1034,7 @@ if      (ws.length)renderConcepts(ws);else{conH.hidden=conList.hidden=conMore.hi
   }
   input.addEventListener("focus",load,{once:true});
   input.addEventListener("input",function(){showAll=false;showAllCon=false;load();clearTimeout(timer);timer=setTimeout(function(){render();syncUrl();},120);});
-  input.addEventListener("keydown",function(e){if(e.key==="Escape"){input.value="";showAll=false;showAllCon=false;render();syncUrl();}});
+  input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();return;}if(e.key==="Escape"){input.value="";showAll=false;showAllCon=false;render();syncUrl();}});
   more.addEventListener("click",function(){showAll=true;render();});
   conMore.addEventListener("click",function(){showAllCon=true;render();});
   chips.addEventListener("click",function(e){var b=e.target.closest(".cvs-chip");if(!b)return;setCat(b.getAttribute("data-cat"));load().then(function(){render();syncUrl();});if(ARTS){render();syncUrl();}});
