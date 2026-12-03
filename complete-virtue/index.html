@@ -1,114 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Framework Pipelines & Methods</title>
-    <style>
-        :root {
-            --bg: #0f172a;
-            --surface: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --blue: #3b82f6;
-            --purple: #8b5cf6;
-            --orange: #f97316;
-            --emerald: #10b981;
-            --border: #334155;
-        }
-        
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
-            line-height: 1.5;
-            padding: 2rem;
-            font-size: 14px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 3rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 1rem;
-        }
-
-        h1 { font-size: 2.5rem; letter-spacing: -1px; margin-bottom: 0.5rem; }
-        .subtitle { color: var(--text-muted); font-size: 1.1rem; }
-
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-            gap: 1.5rem;
-            max-width: 1600px;
-            margin: 0 auto;
-        }
-
-        .module-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .module-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; height: 4px;
-        }
-        .m1::before { background: var(--blue); }
-        .m2::before { background: var(--purple); }
-        .m3::before { background: var(--orange); }
-        .m4::before { background: var(--emerald); }
-
-        .module-header h2 {
-            font-size: 1.25rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-        }
-
-        .pipeline {
-            background: rgba(15, 23, 42, 0.5);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1rem;
-        }
-
-        .pipeline h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .m1 h3 { color: var(--blue); }
-        .m2 h3 { color: var(--purple); }
-        .m3 h3 { color: var(--orange); }
-        .m4 h3 { color: var(--emerald); }
-
-        .microcopy {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
-        }
-
-        .diagram-container {
-            background: #020617; /* Changed ONLY the background to a dark slate */
-            border-radius: 6px;
-            padding: 1rem;
-            margin-top: 1rem;
-            overflow-x: auto;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete Virtue</title>
+<meta name="description" content="Complete Virtue: a framework for integrity of belief and conduct, emotional regulation, self-concept, and sustainable action.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('topics-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>
+:root{--bg:#f6f5f2;--bg-grad:#efece6;--surface:#fff;--surface-2:#faf9f7;--text:#1c1b1f;--muted:#57534e;--border:#e4e0d9;
+--shadow:0 1px 2px rgba(28,25,23,.06),0 2px 8px rgba(28,25,23,.05);--shadow-h:0 6px 20px rgba(28,25,23,.10),0 2px 6px rgba(28,25,23,.06);
+--focus:#2563eb;--radius:14px;--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[data-theme=dark]{--bg:#121216;--bg-grad:#17171d;--surface:#1c1c23;--surface-2:#22222a;--text:#ecebf0;--muted:#a8a6b3;--border:#2f2f3a;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-h:0 8px 24px rgba(0,0,0,.45);--focus:#93c5fd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:16px/1.65 var(--sans);color:var(--text);background:linear-gradient(180deg,var(--bg),var(--bg-grad)) fixed;-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:12px 24px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.bar .back{font-size:14px;color:var(--muted);text-decoration:none}.bar .back:hover{color:var(--text)}
+.bar .sp{flex:1}
+.btn{font:500 13px var(--sans);color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover{box-shadow:var(--shadow-h)}
+.wrap{max-width:1060px;margin:0 auto;padding:48px 24px 80px}
+header.hero{text-align:center;margin-bottom:36px}
+.hero .eyebrow{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font:650 clamp(40px,7vw,64px)/1.05 var(--serif);margin:10px 0 14px;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden;border-top:4px solid var(--accent)}
+.head{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer}
+.head:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.head .num{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:10px;color:#fff;background:var(--accent);font:650 18px var(--serif)}
+.head h2{flex:1;margin:0;font:650 clamp(20px,3vw,26px)/1.2 var(--serif)}
+.chev{color:var(--muted);transition:transform .25s}
+.head[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.content{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease}
+.panel.closed .content{grid-template-rows:0fr}
+.content>.grid{overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;padding:0 24px}
+.panel:not(.closed) .grid{padding-bottom:24px}
+.card{background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:16px 18px}
+.card h3{margin:0 0 8px;font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+[data-theme=dark] .card h3{filter:brightness(1.35)}
+.card ul,.card ol{margin:0;padding-left:20px}.card li{margin:8px 0}.card li::marker{color:var(--accent)}
+.card li a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.card li a:hover{text-decoration-thickness:2px}
+.card ol.loop{list-style:none;padding:0;counter-reset:none}
+.card ol.loop li{display:flex;gap:10px;align-items:flex-start}
+.step{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;font:600 12px var(--sans);color:#fff;background:var(--accent)}
+.loopnote{font-size:13px;color:var(--muted);margin:6px 0 0 34px}
+.gloss h2{font:650 26px var(--serif);margin:40px 0 14px;text-align:center}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--border)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+thead th{background:var(--surface-2);font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+tbody th{font-weight:600;width:32%}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:48px}
+@media (max-width:600px){.wrap{padding-top:32px}.head{padding:16px}.grid{padding:0 16px;grid-template-columns:1fr}.panel:not(.closed) .grid{padding-bottom:16px}tbody th{width:auto}th,td{display:block;width:100%}tbody th{border-bottom:0;padding-bottom:2px}}
+@media print{.bar{display:none}.panel.closed .content{grid-template-rows:1fr}.panel{break-inside:avoid;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.cvfw{--cvfw-accent:#1d4ed8;background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cvfw-accent);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 22px;overflow:hidden}
+[data-theme=dark] .cvfw{--cvfw-accent:#93c5fd}
+.cvfw h2{margin:0;padding:20px 24px 0;font:650 clamp(20px,3vw,26px)/1.2 var(--serif)}
+.cvfw-body{padding:16px 24px 20px}
+.cvfw-field{position:relative}
+.cvfw-field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
+.cvfw-field input{width:100%;font:16px/1.4 var(--sans);color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:10px 16px 10px 40px;box-shadow:var(--shadow);-webkit-appearance:none;appearance:none}
+.cvfw-field input::placeholder{color:var(--muted)}
+.cvfw-field input:focus{outline:none;border-color:var(--cvfw-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--cvfw-accent) 22%,transparent)}
+.cvfw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.cvfw-chip{font:500 13px var(--sans);color:var(--muted);background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer;line-height:1.2}
+.cvfw-chip:hover{color:var(--text);border-color:var(--cvfw-accent)}
+.cvfw-chip[aria-pressed=true]{background:var(--cvfw-accent);border-color:var(--cvfw-accent);color:#fff}
+[data-theme=dark] .cvfw-chip[aria-pressed=true]{color:#121216}
+.cvfw-chip .n{font-weight:500;opacity:.75;margin-left:4px}
+.cvfw-status{margin:10px 2px 0;min-height:1.2em;color:var(--muted);font:500 13px var(--sans)}
+.cvfw-sub{margin:16px 2px 0;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cvfw-sub[hidden],.cvfw-res[hidden],.cvfw-more[hidden]{display:none}
+.cvfw-res{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.cvfw-res>li{position:relative;background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--cvfw-accent);border-radius:10px;padding:12px 16px;overflow-wrap:anywhere}
+.cvfw-res a{font-weight:600;text-decoration:none}
+.cvfw-res a:hover{text-decoration:underline;text-underline-offset:3px}
+.cvfw-tag{display:inline-block;margin-left:8px;font:600 11px var(--sans);padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--cvfw-accent) 16%,transparent);vertical-align:2px}
+.cvfw-res p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.cvfw-more{margin-top:12px}
+.cvfw-items{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.cvfw-res .cvfw-items li{background:none;border:0;border-radius:0;padding:0;color:var(--muted);font-size:14px;line-height:1.45}
+.cvfw-items b{color:var(--text);font-weight:600}
+.cvfw-items .cvfw-tag{margin:0 6px 0 0}
+mark.fw-hit{background:#fde047;color:#111;border-radius:3px;padding:0 1px;scroll-margin-top:90px}
+[data-theme=dark] mark.fw-hit{background:#facc15;color:#121216}
+mark.fw-hit.fw-cur{outline:2px solid var(--cvfw-accent,#1d4ed8);outline-offset:1px}
+.cvfw-fw{margin:14px 0 0;background:var(--surface-2);border:1px solid var(--border);border-left:3px solid #eab308;border-radius:10px;padding:10px 14px}
+.cvfw-fw[hidden]{display:none}
+.fw-hide{display:none!important}
+.fw-only{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 22px;margin:0 0 22px}
+.fw-only[hidden]{display:none}
+.fw-only{display:grid;gap:10px}
+.fw-only p{margin:0;line-height:1.55}
+.fw-only .fw-h2{font:650 20px/1.25 var(--serif)}
+.fw-only .fw-h3{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cvfw-fw ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;max-height:260px;overflow:auto}
+.cvfw-fw li button{all:unset;cursor:pointer;display:block;font-size:14px;line-height:1.45;color:var(--text);overflow-wrap:anywhere}
+.cvfw-fw li button:hover,.cvfw-fw li button:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.cvfw-fw .sec{display:block;font:600 11px var(--sans);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.cvfw-fw mark{background:color-mix(in srgb,#eab308 40%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.cvfw-res mark,.cvfw-items mark{background:color-mix(in srgb,var(--cvfw-accent) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+@media (max-width:600px){.cvfw h2{padding:16px 16px 0;font-size:20px}.cvfw-body{padding:12px 16px 16px}}
+@media print{.cvfw{display:none}}
+.decentering h4{margin:12px 0 4px;font:650 .9rem var(--sans)}
+[data-verbatim-framework] h3{text-transform:none}
+[data-verbatim-framework] p{margin:8px 0}
+[data-verbatim-framework] p a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+[data-verbatim-framework].decentering section{margin:10px 0}
+[data-verbatim-framework].decentering section h4,[data-verbatim-framework].decentering section p{display:inline;margin:0}
+</style>
 <style id="topics-nav-style">
 #topics-nav{background:#1f2328;font:500 14px/1.2 system-ui,-apple-system,"Segoe UI",Inter,sans-serif;position:relative;z-index:50}
 #topics-nav .tn-in{max-width:1120px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;min-height:46px}
@@ -118,235 +123,330 @@
 #topics-nav a.tn-l[aria-current=page]{background:#fff;color:#1f2328}
 @media (max-width:600px){#topics-nav .tn-in{padding:.4rem .6rem}#topics-nav .tn-home{width:100%;margin:.3rem 0 1.6rem .6rem;padding:.35rem 0}}
 @media print{#topics-nav{display:none}}
-</style>
-</head>
-<body>
-<nav id="topics-nav" aria-label="Internal Links pages"><div class="tn-in"><a class="tn-home" href="../">Internal Links</a><a class="tn-l" href="../Reading-List/">Wikipedia</a><a class="tn-l" href="../List/">Grokipedia</a><a class="tn-l" href="../Ethics-Outline/index.html">Ethics Outline</a><a class="tn-l" href="../complete-virtue/" aria-current="page">Complete Virtue</a></div></nav>
+</style></head>
+<body><nav id="topics-nav" aria-label="Internal Links pages"><div class="tn-in"><a class="tn-home" href="https://home.auroraash12.chatgpt.site/">Internal Links</a><a class="tn-l" href="https://reading-list.auroraash12.chatgpt.site/">Wiki Topics</a><a class="tn-l" href="https://list.auroraash12.chatgpt.site/">Grokp Topics</a><a class="tn-l" href="https://ethics-outline.auroraash12.chatgpt.site/">Ethics Outline</a><a class="tn-l" href="https://complete-virtue.auroraash12.chatgpt.site/" aria-current="page">CV Wikipedia</a><a class="tn-l" href="https://gods-family.auroraash12.chatgpt.site/">God's Family</a><a class="tn-l" href="https://complete-virtue-grokipedia.auroraash12.chatgpt.site/">CV Grokipedia</a></div></nav>
+<div class="bar">
+<a class="back" href="https://home.auroraash12.chatgpt.site/">&larr; Internal Links</a><span class="sp"></span>
+<button class="btn" id="all">Collapse all</button>
+<button class="btn" id="theme" aria-label="Toggle dark mode">&#9680; Theme</button>
+</div>
+<main class="wrap">
+<header class="hero">
+<div class="eyebrow">A framework for character</div>
+<h1>CV Wikipedia</h1>
+</header>
+<section class="cvfw" id="cvfw-search" aria-labelledby="cvfw-h">
+<h2 id="cvfw-h">Search linked articles</h2>
+<div class="cvfw-body">
+<div class="cvfw-field" role="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="cvfw-q" type="search" placeholder="e.g. fear, self, virtue" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search linked articles" aria-describedby="cvfw-status">
+</div>
+<div class="cvfw-chips" id="cvfw-chips" role="group" aria-label="Filter by category">
+<button type="button" class="cvfw-chip" data-cat="all" aria-pressed="true">All</button>
+<button type="button" class="cvfw-chip" data-cat="coined_terms" aria-pressed="false">Coined terms</button>
+<button type="button" class="cvfw-chip" data-cat="concepts" aria-pressed="false">Concepts</button>
+<button type="button" class="cvfw-chip" data-cat="axioms" aria-pressed="false">Axioms</button>
+<button type="button" class="cvfw-chip" data-cat="principles" aria-pressed="false">Principles</button>
+<button type="button" class="cvfw-chip" data-cat="methods" aria-pressed="false">Methods</button>
+<button type="button" class="cvfw-chip" data-cat="theories" aria-pressed="false">Theories</button>
+<button type="button" class="cvfw-chip" data-cat="frameworks" aria-pressed="false">Frameworks</button>
+</div>
+<p class="cvfw-status" id="cvfw-status" aria-live="polite"></p>
+<p class="cvfw-sub" id="cvfw-con-h" hidden>Named ideas</p>
+<ul class="cvfw-res" id="cvfw-con" hidden></ul>
+<button class="btn cvfw-more" type="button" id="cvfw-con-more" hidden>Show all</button>
+<p class="cvfw-sub" id="cvfw-res-h" hidden>Articles</p>
+<ul class="cvfw-res" id="cvfw-res" hidden></ul>
+<button class="btn cvfw-more" type="button" id="cvfw-more" hidden>Show all results</button>
+</div>
+</section>
+<section class="panel" id="s1" style="--accent:#7c3aed">
+<button class="head" aria-expanded="true"><span class="num">1.</span> <h2>Integrity of Belief and Conduct</h2><span class="chev" aria-hidden="true">&#9662;</span></button>
+<div class="content"><div class="grid"><article class="card" data-verbatim-framework=""><h3>1.1 Belief Evaluation</h3><p>Test each premise against an <a href="https://en.wikipedia.org/wiki/Impartiality" target="_blank" rel="noopener noreferrer">impartial</a> standard applied proportionally to all, ensuring that there is alignment between each <a href="https://en.wikipedia.org/wiki/Inference" target="_blank" rel="noopener noreferrer">inference</a> and the <a href="https://en.wikipedia.org/wiki/Empirical_evidence" target="_blank" rel="noopener noreferrer">empirical evidence</a>.</p></article>
+<article class="card" data-verbatim-framework=""><h3>1.2 Conduct Accountability</h3><p><a href="https://en.wikipedia.org/wiki/Suum_cuique" target="_blank" rel="noopener noreferrer">Render to each and all what is due to them</a> (their rights and duties) in proportion to their <a href="https://en.wikipedia.org/wiki/Agency_(philosophy)" target="_blank" rel="noopener noreferrer">functional agency</a> (or an accurate expectation of it). <a href="https://en.wikipedia.org/wiki/Equity_(law)" target="_blank" rel="noopener noreferrer">Equity</a> (reasonableness) covers irregular cases so that each ordinance is framed to fit the circumstances.</p></article></div></div></section>
+<section class="panel" id="s2" style="--accent:#0891b2">
+<button class="head" aria-expanded="true"><span class="num">2.</span> <h2>Emotional Regulation</h2><span class="chev" aria-hidden="true">&#9662;</span></button>
+<div class="content"><div class="grid"><article class="card decentering" id="decentering" data-verbatim-framework=""><h3>2.1 Decentering</h3><section aria-labelledby="cognitive-decentering"><h4 id="cognitive-decentering">Cognitive Decentering:</h4> <p><a href="https://en.wikipedia.org/wiki/Psychological_distance" target="_blank" rel="noopener noreferrer">Distance yourself</a> from negative thoughts, recognizing how emotional states amplify biases and distort <a href="https://en.wikipedia.org/wiki/Schema_(psychology)" target="_blank" rel="noopener noreferrer">your narratives</a>, which fuel rumination.</p></section><section aria-labelledby="interoceptive-decentering"><h4 id="interoceptive-decentering">Interoceptive Decentering:</h4> <p>Register <a href="https://en.wikipedia.org/wiki/Interoception" target="_blank" rel="noopener noreferrer">internal bodily sensations</a> as raw, transient data in order to <a href="https://en.wikipedia.org/wiki/Inhibitory_control" target="_blank" rel="noopener noreferrer">inhibit</a> automatic impulses and ingrained <a href="https://en.wikipedia.org/wiki/Habit" target="_blank" rel="noopener noreferrer">habits</a>.</p></section><section aria-labelledby="fawning-awareness"><h4 id="fawning-awareness">Fawning Awareness:</h4> <p>Recognize that <a href="https://en.wikipedia.org/wiki/Compliance_(psychology)" target="_blank" rel="noopener noreferrer">submissive compliance</a> is a <a href="https://en.wikipedia.org/wiki/Defence_mechanism" target="_blank" rel="noopener noreferrer">threat-driven compulsion</a> to appease others. It often masquerades as people-pleasing or peacekeeping.</p></section></article>
+<article class="card" data-verbatim-framework=""><h3>2.2 Acceptance and Recovery</h3><p>Let go of the <a href="https://en.wikipedia.org/wiki/Personal_fable" target="_blank" rel="noopener noreferrer">pretense of invulnerability</a>. Recognize that human <a href="https://en.wikipedia.org/wiki/Interdependence_theory" target="_blank" rel="noopener noreferrer">interdependence</a> requires mutual <a href="https://en.wikipedia.org/wiki/Cooperation" target="_blank" rel="noopener noreferrer">cooperation</a> throughout all stages of life, not just in childhood or old age.</p><p>Treat planned recovery and rest as essential maintenance needed for sustained performance. The <a href="https://en.wikipedia.org/wiki/Stress_(biology)#General_adaptation_syndrome" target="_blank" rel="noopener noreferrer">exhaustion stage</a> should not reduce the gains achieved. Your body should recover and remain <a href="https://en.wikipedia.org/wiki/Supercompensation" target="_blank" rel="noopener noreferrer">above the original baseline</a>.</p></article>
+<article class="card" data-verbatim-framework=""><h3>2.3 Stress Triage</h3><p>Under acute or overwhelming pressure: set <a href="https://en.wikipedia.org/wiki/Personal_boundaries" target="_blank" rel="noopener noreferrer">healthy boundaries</a> and disengage. Protecting your <a href="https://en.wikipedia.org/wiki/Value_(ethics)" target="_blank" rel="noopener noreferrer">personal values</a> from being compromised or violated.</p><p>Under mild or moderate pressure: push your boundaries using <a href="https://en.wikipedia.org/wiki/Exposure_therapy" target="_blank" rel="noopener noreferrer">controlled exposure techniques</a> to <a href="https://en.wikipedia.org/wiki/Cognitive_reframing" target="_blank" rel="noopener noreferrer">reframe</a> risk as a manageable challenge. <a href="https://en.wikipedia.org/wiki/Goal_setting" target="_blank" rel="noopener noreferrer">Set goals</a> at slightly more than you can handle but avoiding <a href="https://en.wikipedia.org/wiki/Occupational_burnout" target="_blank" rel="noopener noreferrer">burnout</a>. This fosters <a href="https://en.wikipedia.org/wiki/Motivation" target="_blank" rel="noopener noreferrer">motivation</a> since the goal is in achievable.</p></article></div></div></section>
+<section class="panel" id="s3" style="--accent:#d97706">
+<button class="head" aria-expanded="true"><span class="num">3.</span> <h2>Self-Concept</h2><span class="chev" aria-hidden="true">&#9662;</span></button>
+<div class="content"><div class="grid"><article class="card" data-verbatim-framework=""><h3>3.1 Self-Worth</h3><p>Ground your human <a href="https://en.wikipedia.org/wiki/Dignity" target="_blank" rel="noopener noreferrer">dignity</a> in your capacity and determination for <a href="https://en.wikipedia.org/wiki/Arete" target="_blank" rel="noopener noreferrer">moral excellence</a>.</p><p>Recognize that defensive self-sufficiency is <a href="https://en.wikipedia.org/wiki/Counterdependency" target="_blank" rel="noopener noreferrer">counterdependence</a> (the refusal of <a href="https://en.wikipedia.org/wiki/Attachment_theory" target="_blank" rel="noopener noreferrer">attachment</a> out of fear of <a href="https://en.wikipedia.org/wiki/Vulnerability" target="_blank" rel="noopener noreferrer">vulnerability</a>).</p><p>Develop a <a href="https://en.wikipedia.org/wiki/Mindset#Fixed_and_growth_mindset" target="_blank" rel="noopener noreferrer">growth mindset</a> by viewing setbacks as skill-deficit <a href="https://en.wikipedia.org/wiki/Feedback" target="_blank" rel="noopener noreferrer">feedback</a> rather than as personal flaws. Failures don't constitute grounds for <a href="https://en.wikipedia.org/wiki/Self-criticism" target="_blank" rel="noopener noreferrer">self-condemnation</a>.</p></article>
+<article class="card" data-verbatim-framework=""><h3>3.2 Self-Confidence Loop</h3><p>A. <a href="https://en.wikipedia.org/wiki/Attribution_(psychology)" target="_blank" rel="noopener noreferrer">Internalize achievements</a> (accomplished through deliberate effort) to cultivate <a href="https://en.wikipedia.org/wiki/Self-efficacy" target="_blank" rel="noopener noreferrer">self-belief</a> and strengthen your <a href="https://en.wikipedia.org/wiki/Persistence_(psychology)" target="_blank" rel="noopener noreferrer">perseverance</a>.</p><p>B. <a href="https://en.wikipedia.org/wiki/Overconfidence_effect" target="_blank" rel="noopener noreferrer">Proportion confidence</a> to your actual level of capability.</p><p>C. <a href="https://en.wikipedia.org/wiki/Belief_revision" target="_blank" rel="noopener noreferrer">Update confidence</a> when new evidence indicates a change in your capabilities.</p><p>D. Use your confidence (grounded in the accurate appraisal of your capabilities) to take on <a href="https://en.wikipedia.org/wiki/Progressive_overload" target="_blank" rel="noopener noreferrer">progressively more challenging tasks</a>.</p></article></div></div></section>
+<section class="panel" id="s4" style="--accent:#16a34a">
+<button class="head" aria-expanded="true"><span class="num">4.</span> <h2>Sustainable Action</h2><span class="chev" aria-hidden="true">&#9662;</span></button>
+<div class="content"><div class="grid"><article class="card" data-verbatim-framework=""><h3>4.1 Strategic Focus</h3><p>During <a href="https://en.wikipedia.org/wiki/Cognitive_load" target="_blank" rel="noopener noreferrer">cognitive overload</a>, set aside nonessential needs to refocus on <a href="https://en.wikipedia.org/wiki/Maslow's_hierarchy_of_needs" target="_blank" rel="noopener noreferrer">basic needs</a> and prevent future <a href="https://en.wikipedia.org/wiki/Occupational_burnout" target="_blank" rel="noopener noreferrer">burnout</a>. Recovery from exhaustion is fostered by doing what is undemanding and joyful. <a href="https://en.wikipedia.org/wiki/Sleep" target="_blank" rel="noopener noreferrer">Sleep</a> and <a href="https://en.wikipedia.org/wiki/Exercise" target="_blank" rel="noopener noreferrer">physical exercise</a> are the basis of recovery and should be prioritized initially.</p><p>Don’t <a href="https://en.wikipedia.org/wiki/Illusion_of_control" target="_blank" rel="noopener noreferrer">overestimate your ability to control events</a> and recognize that many outcomes depend on <a href="https://en.wikipedia.org/wiki/Uncertainty" target="_blank" rel="noopener noreferrer">unpredictable</a> external forces.</p></article>
+<article class="card" data-verbatim-framework=""><h3>4.2 Reverse Engineering</h3><p>Plan backwards from a desired outcome to map the exact chain of dependencies, locking in pre-decided actions ahead of time so you can execute smoothly without wasting mental energy on daily guesswork.</p></article>
+<article class="card" data-verbatim-framework=""><h3>4.3 Sustainable Perseverance</h3><p><a href="https://en.wikipedia.org/wiki/Persistence_(psychology)" target="_blank" rel="noopener noreferrer">Perseverance</a> is sustained by the <a href="https://en.wikipedia.org/wiki/Mercy" target="_blank" rel="noopener noreferrer">mercy</a> of <a href="https://en.wikipedia.org/wiki/Self-compassion" target="_blank" rel="noopener noreferrer">self-compassion</a> (extending compassion to one's self in instances of perceived inadequacy, failure, or <a href="https://en.wikipedia.org/wiki/Vulnerability" target="_blank" rel="noopener noreferrer">vulnerability</a>).</p><p>Let your <a href="https://en.wikipedia.org/wiki/Start_with_Why" target="_blank" rel="noopener noreferrer">underlying purpose (the why)</a> be the <a href="https://en.wikipedia.org/wiki/Motivation" target="_blank" rel="noopener noreferrer">motivation</a> behind your goals and methods (what and how), allowing you to become <a href="https://en.wikipedia.org/wiki/Nonattachment_(philosophy)" target="_blank" rel="noopener noreferrer">detached from specific outcomes</a>.</p><p>Build <a href="https://en.wikipedia.org/wiki/Psychological_resilience" target="_blank" rel="noopener noreferrer">resilience</a> through <a href="https://en.wikipedia.org/wiki/Stress_exposure_training" target="_blank" rel="noopener noreferrer">gradual, controlled exposure</a> to enough stress to develop <a href="https://en.wikipedia.org/wiki/Coping" target="_blank" rel="noopener noreferrer">coping skills</a>. Increase the intensity once you demonstrate proficiency.</p><p>Set goals according to your <a href="https://en.wikipedia.org/wiki/Value_(ethics)" target="_blank" rel="noopener noreferrer">values</a> and carry them out responsibly, in the service of a <a href="https://en.wikipedia.org/wiki/Meaningful_life" target="_blank" rel="noopener noreferrer">meaningful life</a>. <a href="https://en.wikipedia.org/wiki/Acceptance_and_commitment_therapy" target="_blank" rel="noopener noreferrer">Creative hopelessness</a> is a technique used to give up ineffective approaches and facilitate <a href="https://en.wikipedia.org/wiki/Acceptance" target="_blank" rel="noopener noreferrer">acceptance</a>.</p></article></div></div></section>
+<footer><a href="https://home.auroraash12.chatgpt.site/">Back to Internal Links</a></footer>
+</main>
+<script>
+const panels=[...document.querySelectorAll('.panel')],allBtn=document.getElementById('all');
+function setP(p,open){p.classList.toggle('closed',!open);p.querySelector('.head').setAttribute('aria-expanded',open)}
+function sync(){allBtn.textContent=panels.every(p=>p.classList.contains('closed'))?'Expand all':'Collapse all'}
+panels.forEach(p=>p.querySelector('.head').addEventListener('click',()=>{setP(p,p.classList.contains('closed'));sync()}));
+allBtn.addEventListener('click',()=>{const open=allBtn.textContent==='Expand all';panels.forEach(p=>setP(p,open));sync()});
+document.getElementById('theme').addEventListener('click',()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('topics-theme',n)}catch(e){}});
+</script>
+<script src="../morph.js"></script>
+<script>
+/* Framework-limited search of Complete Virtue's linked articles. Words are read from this page at load. */
+(function(){
+  "use strict";
+  var input=document.getElementById("cvfw-q");
+  if(!input)return;
+  var list=document.getElementById("cvfw-res"),status=document.getElementById("cvfw-status"),more=document.getElementById("cvfw-more");
+  var conList=document.getElementById("cvfw-con"),conH=document.getElementById("cvfw-con-h"),conMore=document.getElementById("cvfw-con-more"),resH=document.getElementById("cvfw-res-h"),chips=document.getElementById("cvfw-chips");
+  function frameworkText(){
+    var root=document.querySelector("main.wrap");
+    if(!root)return "";
+    var clone=root.cloneNode(true);
+    var widget=clone.querySelector("#cvfw-search");
+    if(widget)widget.remove();
+    return clone.textContent||"";
+  }
+  var FW_TEXT=frameworkText();
+  function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  /* Stopwords never match or highlight on their own; they only count inside a whole-phrase match */
+  var STOP={};("a an the and or nor but so yet of in on at to for by with from as into onto over under about above below between among through during before after against without within upon via than that this these those it its is are was were be been being am do does did has have had not no i me my we us our you your he him his she her they them their what which who whom whose if then there here when where why how all any each also very just can could will would shall should may might must").split(" ").forEach(function(w){STOP[w]=1;});
+  var PARTS=null;
+  function terms(q){var seen={},out=[];PARTS=Morph.phraseParts(q,function(w){return !!STOP[w];});q.toLowerCase().trim().split(/\s+/).forEach(function(w){if(w&&!STOP[w]&&!seen[w]){seen[w]=1;out.push(w);}});return out;}
+  function onlyStop(q){return q.trim()!==""&&!terms(q).length;}
+  function qmaps(ws){return Morph.mapsFor(ws);}
+  var FW_IX=Morph.analyze(FW_TEXT),FW_BAG=Morph.keyBag(FW_IX);
+  function litRe(w,end){return new RegExp("(?<![\\p{L}\\p{N}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(end?"(?![\\p{L}\\p{N}])":""),"iu");}
+  function keysHit(tokens,w){var ks=Morph.keys(w),set={},i,j,tk;for(i=0;i<ks.length;i++)set[ks[i]]=1;for(i=0;i<tokens.length;i++){tk=tokens[i].keys;for(j=0;j<tk.length;j++)if(set[tk[j]])return true;}return false;}
+  /* GitHub's gate is a leading word-boundary match, so "self-worth" hits "Self-Worth". Cognate keys still count. */
+  function inFramework(w){if(litRe(w,false).test(FW_TEXT))return true;return keysHit(FW_IX,w);}
+  function fwHit(t,ws){var i;for(i=0;i<ws.length;i++){if(litRe(ws[i],true).test(t))return true;if(keysHit(Morph.analyze(t),ws[i]))return true;}return false;}
+  function fwCount(t,ws,maps){var n=Morph.hitCount(t,maps),lit=0,i,m;for(i=0;i<ws.length;i++){m=t.match(new RegExp(litRe(ws[i],true).source,"giu"));if(m)lit+=m.length;}return Math.max(n,lit);}
+  function fwMark(t,ws,maps){var ranges=[],i,re,m,tok,j;for(i=0;i<ws.length;i++){re=new RegExp(litRe(ws[i],true).source,"giu");while((m=re.exec(t))){ranges.push([m.index,m.index+m[0].length]);if(m.index===re.lastIndex)re.lastIndex++;}}Morph.analyze(t).forEach(function(tok){for(j=0;j<maps.length;j++)if(Morph.tokenHit(tok,maps[j])){ranges.push([tok.start,tok.end]);break;}});ranges.sort(function(a,b){return a[0]-b[0];});var out="",last=0;for(i=0;i<ranges.length;i++){if(ranges[i][0]<last)continue;out+=esc(t.slice(last,ranges[i][0]))+'<mark class="fw-hit">'+esc(t.slice(ranges[i][0],ranges[i][1]))+"</mark>";last=ranges[i][1];}return out+esc(t.slice(last));}
+  function missingWords(ws){return ws.filter(function(w){return !inFramework(w);});}
+  function missingMessage(missing){
+    var quoted=missing.map(function(w){return "“"+w+"”";});
+    var list=quoted.length===1?quoted[0]:quoted.slice(0,-1).join(", ")+" and "+quoted[quoted.length-1];
+    return "No results — "+list+" "+(missing.length===1?"doesn't":"don't")+" appear in Complete Virtue.";
+  }
+  function byTitle(x,y){return x.a.title.localeCompare(y.a.title);}
+  function search(arts,q){
+    var ws=terms(q),res=[],maps=qmaps(ws);
+    if(!ws.length)return arts.map(function(a){return{a:a,inTitle:false,score:0};}).sort(byTitle);
+    arts.forEach(function(a){
+      var ix=Morph.prepareArticle(a),ok=true,tHits=0,hits=0,ph=Morph.hasPhrase(ix.all,PARTS)>=0,i,hay;
+      for(i=0;i<maps.length;i++){
+        hay=a.title+"\n"+a.summary+"\n"+a.text;
+        if(!Morph.anyHit(ix.all,maps[i])&&!litRe(ws[i],false).test(hay)){ok=false;if(!ph)break;continue;}
+        if(Morph.anyHit(ix.title,maps[i])||litRe(ws[i],false).test(a.title))tHits++;
+        hits+=Morph.countHits(ix.summary,maps[i])*3+Morph.countHits(ix.text,maps[i]);
+        if(!Morph.anyHit(ix.summary,maps[i])){var sm=(a.summary||"").match(new RegExp(litRe(ws[i],true).source,"giu"));if(sm)hits+=sm.length*3;}
+        if(!Morph.anyHit(ix.text,maps[i])){var tm=(a.text||"").match(new RegExp(litRe(ws[i],true).source,"giu"));if(tm)hits+=tm.length;}
+      }
+      if(ok||ph)res.push({a:a,inTitle:tHits>0,score:(ph?1e9:0)+tHits*100000+hits});
+    });
+    return res.sort(function(x,y){return y.score-x.score||byTitle(x,y);});
+  }
+  function snippet(a,ws,len){
+    len=len||240;
+    if(!ws.length)return esc(a.summary.length>len?a.summary.slice(0,len).replace(/\s+\S*$/,"")+"…":a.summary);
+    var ix=Morph.prepareArticle(a),maps=qmaps(ws),src=null,pos=-1;
+    function locate(tokens){
+      var at=Morph.hasPhrase(tokens,PARTS);
+      if(at>=0)return tokens[at].start;
+      var i,j;
+      for(i=0;i<tokens.length;i++)for(j=0;j<maps.length;j++)if(Morph.tokenHit(tokens[i],maps[j]))return tokens[i].start;
+      return -1;
+    }
+    pos=locate(ix.summary);
+    if(pos>=0)src=a.summary;
+    if(pos<0){pos=locate(ix.text);if(pos>=0)src=a.text;}
+    if(!src){src=a.summary||"";pos=0;}
+    var st=Math.max(0,pos-80),en=Math.min(src.length,st+len);
+    if(st>0)st=src.indexOf(" ",st)+1||st;
+    if(en<src.length){var sp=src.lastIndexOf(" ",en);if(sp>pos)en=sp;}
+    var piece=src.slice(st,en).replace(/\n+/g," ");
+    return (st>0?"…":"")+Morph.mark(piece,maps,PARTS,esc)+(en<src.length?"…":"");
+  }
 
-    <header>
-        <h1>Operational Framework Index</h1>
-        <p class="subtitle">Pipelines, Methods & Structural Diagrams</p>
-    </header>
-
-    <div class="grid-container">
-
-        <!-- MODULE 1 -->
-        <article class="module-card m1">
-            <div class="module-header">
-                <h2>1. Integrity of Belief and Conduct</h2>
-            </div>
-            
-            <div class="pipeline">
-                <h3>Belief Evaluation</h3>
-                <p class="microcopy">Test each premise against an impartial standard. Ensure alignment between inference and empirical evidence.</p>
-                <div class="diagram-container">
-                    <div class="mermaid">
-                        graph TD
-                        A[Premise] --> B{Impartial Standard}
-                        B -->|Proportional Application| C[Inference]
-                        C --> D{Empirical Evidence}
-                        D -->|Alignment| E[Validated Belief]
-                        D -->|Conflict| F[Reject/Refine]
-                        style A fill:#eff6ff,stroke:#3b82f6,color:#000
-                        style B fill:#dbeafe,stroke:#3b82f6,color:#000
-                        style E fill:#bfdbfe,stroke:#3b82f6,color:#000
-                    </div>
-                </div>
-            </div>
-
-            <div class="pipeline">
-                <h3>Conduct Accountability</h3>
-                <p class="microcopy">Render what is due in proportion to functional agency. Equity covers irregular cases to fit circumstances.</p>
-                <div class="diagram-container">
-                    <div class="mermaid">
-                        graph LR
-                        A[Functional Agency] --> B[Duties]
-                        A --> C[Rights]
-                        B --> D((Equity))
-                        C --> D
-                        D --> E[Irregular Cases]
-                        D --> F[Proportional Ordinance]
-                        style D fill:#dbeafe,stroke:#3b82f6,stroke-width:2px,color:#000
-                        style F fill:#bfdbfe,stroke:#3b82f6,color:#000
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- MODULE 2 -->
-        <article class="module-card m2">
-            <div class="module-header">
-                <h2>2. Emotional Regulation</h2>
-            </div>
-
-            <div class="pipeline">
-                <h3>Interoceptive Decentering</h3>
-                <p class="microcopy">Create distance from mental states. Observe sensations as raw data to inhibit ingrained habits and defensive submissive compliance.</p>
-                <div class="diagram-container">
-                    <div class="mermaid">
-                        graph TD
-                        A[Interoceptive Sensation] -->|Step Back| B[Psychological Distance]
-                        B --> C[Observe as Raw Transient Data]
-                        C --> D{Inhibit Impulses}
-                        D --> E[Block Submissive Compliance]
-                        D --> F[Prevent False Peacekeeping]
-                        style A fill:#f3e8ff,stroke:#8b5cf6,color:#000
-                        style C fill:#e9d5ff,stroke:#8b5cf6,color:#000
-                        style D fill:#d8b4fe,stroke:#8b5cf6,color:#000
-                    </div>
-                </div>
-            </div>
-
-            <div class="pipeline">
-                <h3>Acceptance and Recovery</h3>
-                <p class="microcopy">Interdependence demands cooperation. Exhaustion requires planned rest; recovery must return you above original baseline.</p>
-                <div class="diagram-container">
-                    <div class="mermaid">
-                        graph LR
-                        A[Performance] --> B[Exhaustion Stage]
-                        B --> C[Planned Rest]
-                        C --> D[Mutual Cooperation]
-                        C --> E[New Baseline > Original]
-                        style B fill:#fce7f3,stroke:#ec4899,color:#000
-                        style E fill:#e9d5ff,stroke:#8b5cf6,color:#000
-                    </div>
-                </div>
-            </div>
-
-            <div class="pipeline">
-                <h3>Stress Triage</h3>
-                <p class="microcopy">Acute: Disengage. Mild: Controlled exposure to reframe risk as challenge.</p>
-                <div class="diagram-container">
-                    <div class="mermaid">
-                        graph TD
-                        A[Pressure] --> B{Intensity?}
-                        B -->|Acute| C[Set Boundaries]
-                        C --> D[Disengage to Protect Values]
-                        B -->|Mild/Moderate| E[Controlled Exposure]
-                        E --> F[Reframe Risk]
-                        F --> G[Manageable Challenge Goal]
-                        style A fill:#f3e8ff,stroke:#8b5cf6,color:#000
-                        style D fill:#fca5a5,stroke:#ef4444,color:#000
-                        style G fill:#d8b4fe,stroke:#8b5cf6,color:#000
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- MODULE 3 -->
-        <article class="module-card m3">
-            <div class="module-header">
-                <h2>3. Self-Concept</h2>
-            </div>
-
-            <div class="pipeline">
-                <h3>Self-Worth</h3>
-                <p class="microcopy">Dignity rests on moral excellence. Avoid counterdependence. View setbacks as skill-deficit feedback.</p>
-                <div class="diagram-container">
-                    <div class="mermaid">
-                        graph TD
-                        A[Moral Excellence] --> B[Human Dignity]
-                        B --> C[Integrity]
-                        D[Setback] --> E{Growth Mindset}
-                        E -->|Not a flaw| F[Skill-Deficit Feedback]
-                        G[Counterdependence] -.->|Block| H[Vulnerability/Attachment]
-                        style A fill:#ffedd5,stroke:#f97316,color:#000
-                        style F fill:#fed7aa,stroke:#f97316,color:#000
-                        style G stroke-dasharray: 5 5,color:#000
-                    </div>
-                </div>
-            </div>
-
-            <div class="pipeline">
-                <h3>Self-Confidence Loop</h3>
-                <p class="microcopy">Internalize achievements, proportion confidence to capability, update with evidence, tackle harder tasks.</p>
-                <div class="diagram-container">
-                    <div class="mermaid">
-                        graph LR
-                        A[Internalize Achievement] --> B[Proportion Confidence]
-                        B --> C[Update Evidence]
-                        C --> D[Tackle Harder Task]
-                        D --> A
-                        style A fill:#ffedd5,stroke:#f97316,color:#000
-                        style D fill:#fed7aa,stroke:#f97316,color:#000
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- MODULE 4 -->
-        <article class="module-card m4">
-            <div class="module-header">
-                <h2>4. Sustainable Action</h2>
-            </div>
-
-            <div class="pipeline">
-                <h3>Simulation Heuristics</h3>
-                <p class="microcopy">Use 'even if' simulations to separate objective facts from hidden assumptions.</p>
-                <div class="diagram-container">
-                    <div class="mermaid">
-                        graph LR
-                        A[Current Data] --> B['Even If' Simulation]
-                        B --> C{Test Alternate Paths}
-                        C --> D[Objective Facts]
-                        C --> E[Hidden Assumptions]
-                        style B fill:#d1fae5,stroke:#10b981,color:#000
-                        style D fill:#a7f3d0,stroke:#10b981,color:#000
-                    </div>
-                </div>
-            </div>
-
-            <div class="pipeline">
-                <h3>Strategic Focus</h3>
-                <p class="microcopy">During overload: drop nonessentials, focus on basic needs. Recognize contingency; ignore sunk costs.</p>
-                <div class="diagram-container">
-                    <div class="mermaid">
-                        graph TD
-                        A[Cognitive Overload] --> B[Drop Nonessential Tasks]
-                        B --> C[Focus: Sleep & Exercise]
-                        C --> D[Joyful Recovery]
-                        E[Past Investments] -.->|Ignore| F[Sunk Cost Fallacy]
-                        style A fill:#d1fae5,stroke:#10b981,color:#000
-                        style C fill:#a7f3d0,stroke:#10b981,color:#000
-                        style E stroke-dasharray: 5 5,color:#000
-                    </div>
-                </div>
-            </div>
-
-            <div class="pipeline">
-                <h3>Sustainable Perseverance</h3>
-                <p class="microcopy">Sustained by self-compassion. Let purpose drive methods. Build resilience via gradual exposure.</p>
-                <div class="diagram-container">
-                    <div class="mermaid">
-                        graph TD
-                        A[Underlying Purpose 'Why'] --> B[Goals & Methods 'What/How']
-                        B --> C[Detachment from Specific Outcomes]
-                        D[Self-Compassion] --> E[Sustained Perseverance]
-                        F[Gradual Exposure] --> G[Increase Intensity]
-                        G --> H[Resilience Coping Skills]
-                        style A fill:#d1fae5,stroke:#10b981,color:#000
-                        style D fill:#a7f3d0,stroke:#10b981,color:#000
-                        style H fill:#34d399,stroke:#10b981,color:#000
-                    </div>
-                </div>
-            </div>
-        </article>
-
-    </div>
-
-    <!-- Mermaid.js library with Base Theme Restored -->
-    <script type="module">
-        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-        mermaid.initialize({ 
-            startOnLoad: true, 
-            theme: 'base',
-            themeVariables: {
-                primaryColor: '#ffffff',
-                lineColor: '#334155',
-                textColor: '#000000',
-                fontFamily: 'sans-serif'
-            }
+  /* Highlight searched words inside the framework body itself */
+  var fwBox=document.createElement("div");fwBox.className="cvfw-fw";fwBox.id="cvfw-fw";fwBox.hidden=true;fwBox.setAttribute("aria-live","polite");
+  conH.parentNode.insertBefore(fwBox,conH);
+  var fwRoot=document.querySelector("main.wrap"),fwWidget=document.getElementById("cvfw-search");
+  /* While a search is active, the four framework sections are hidden and replaced by the matching headings, plus every bullet sentence that matches. */
+  var fwOnly=document.createElement("div");fwOnly.className="fw-only";fwOnly.id="fw-only";fwOnly.hidden=true;
+  conH.parentNode.insertBefore(fwOnly,conH);
+  function fwClear(){
+    panels.forEach(function(p){p.classList.remove("fw-hide");if(!p.className)p.removeAttribute("class");});
+    fwOnly.hidden=true;fwOnly.innerHTML="";
+    fwBox.hidden=true;fwBox.innerHTML="";
+  }
+  function fwSentences(el){
+    var out=[],c=el.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll(".step"),function(x){x.remove();});
+    c.textContent.replace(/\s+/g," ").trim().split(/(?<=[.!?])\s+/).forEach(function(t){if(t)out.push(t);});
+    return out;
+  }
+  function fwSentenceList(){
+    var out=[];
+    panels.forEach(function(p){
+      var h2=p.querySelector(".head h2");if(h2)out.push({t:h2.textContent.trim(),h:2});
+      Array.prototype.forEach.call(p.querySelectorAll(".content .card"),function(card){
+        Array.prototype.forEach.call(card.querySelectorAll("h3, h4"),function(h){out.push({t:h.textContent.trim(),h:3});});
+        Array.prototype.forEach.call(card.querySelectorAll("li, p"),function(el){fwSentences(el).forEach(function(t){out.push({t:t,h:0});});});
+      });
+    });
+    return out;
+  }
+  function fwApply(ws){
+    fwClear();
+    if(!ws.length||!panels.length)return;
+    var maps=qmaps(ws),hits=0,lines=[],nh=0,msg="",hL=[],sL=[];
+    function hitText(t){return fwHit(t,ws);}
+    function matchingBullets(already){
+      var seen={},extra=[],n=0;
+      already.forEach(function(x){if(!x.h)seen[x.t]=1;});
+      panels.forEach(function(p){
+        Array.prototype.forEach.call(p.querySelectorAll(".content .card li, .content .card p"),function(el){
+          fwSentences(el).forEach(function(t){
+            if(seen[t]||!hitText(t))return;
+            seen[t]=1;n+=fwCount(t,ws,maps);extra.push({t:t,h:0});
+          });
         });
-    </script>
+      });
+      return {extra:extra,hits:n};
+    }
+    function withBullets(base){
+      var b=matchingBullets(base);
+      if(!b.extra.length)return "";
+      base.push.apply(base,b.extra);
+      return ' and '+b.hits+' match'+(b.hits===1?'':'es')+' in '+b.extra.length+' sentence'+(b.extra.length===1?'':'s');
+    }
+        panels.forEach(function(p){var h2=p.querySelector(".head h2"),t=h2?h2.textContent.trim():"";if(hitText(t)){hL.push({t:t,h:2});Array.prototype.forEach.call(p.querySelectorAll(".content .card h3"),function(x){hL.push({t:x.textContent.trim(),h:3});});}else Array.prototype.forEach.call(p.querySelectorAll(".content .card"),function(c){var h3=c.querySelector("h3");if(!h3)return;if(!hitText(h3.textContent.trim()))return;var f="";Array.prototype.forEach.call(c.querySelectorAll("li, p"),function(el){if(f)return;var s=fwSentences(el);if(s.length)f=s[0];});if(f)sL.push({t:h3.textContent.trim(),h:3},{t:f,h:0});});});
+        if(hL.length){lines=hL;lines.forEach(function(x){hits+=fwCount(x.t,ws,maps);});msg='In the framework: '+hits+' match'+(hits===1?'':'es')+' in '+lines.length+' heading'+(lines.length===1?'':'s')+withBullets(lines);}else if(sL.length){lines=sL;var nm=0;sL.forEach(function(x){if(x.h===3)nm++;});msg='In the framework: '+nm+' subheader match'+(nm===1?'':'es')+': subheader and first sentence shown'+withBullets(lines);}else{fwSentenceList().forEach(function(x){if(hitText(x.t)){hits+=fwCount(x.t,ws,maps);lines.push(x);if(x.h)nh++;}});var ns=lines.length-nh;msg='In the framework: '+hits+' match'+(hits===1?'':'es')+' in '+ns+' sentence'+(ns===1?'':'s')+(nh?' and '+nh+' heading'+(nh===1?'':'s'):'');}
+    fwBox.hidden=false;
+    fwBox.innerHTML='<p class="cvfw-sub" style="margin:0">'+msg+'</p>';
+    panels.forEach(function(p){p.classList.add("fw-hide");});
+    fwOnly.hidden=false;
+    function mk(t){return fwMark(t,ws,maps);}
+    fwOnly.innerHTML=lines.length?lines.map(function(x){return x.h?'<p class="fw-h'+x.h+'">'+mk(x.t)+'</p>':'<p class="fw-s">'+mk(x.t)+'</p>';}).join(""):'<p>No sentence in the framework contains those words.</p>';
+  }
+  var CATS=[["coined_terms","Coined term"],["concepts","Concept"],["axioms","Axiom"],["principles","Principle"],["methods","Method"],["theories","Theory"],["frameworks","Framework"]];
+  var CATN={};CATS.forEach(function(c){CATN[c[0]]=c[1];});
+  function hl(s,ws){
+    if(!ws.length)return esc(s);
+    return Morph.mark(s,qmaps(ws),PARTS,esc);
+  }
+  function searchConcepts(con,q,cat){
+    var ws=terms(q),groups=[],n=0,maps=qmaps(ws);
+    Morph.prepareConcepts(con,CATS.map(function(c){return c[0];}));
+    con.forEach(function(a){
+      var items=[],aScore=0;
+      CATS.forEach(function(c){
+        if(cat!=="all"&&cat!==c[0])return;
+        (a[c[0]]||[]).forEach(function(it){
+          var ok=true,sc=0,ph=0,i;
+          if(PARTS){if(Morph.hasPhrase(it._ix.name,PARTS)>=0)ph=2000;else if(Morph.hasPhrase(it._ix.note,PARTS)>=0)ph=1000;}
+          for(i=0;i<maps.length;i++){
+            if(Morph.anyHit(it._ix.name,maps[i]))sc+=10;
+            else if(Morph.anyHit(it._ix.note,maps[i]))sc+=1;
+            else if(Morph.anyHit(a._titleIx,maps[i]))sc+=0.5;
+            else{ok=false;break;}
+          }
+          if(ph){ok=true;sc+=ph;}
+          if(ok){items.push({c:c[0],it:it,score:sc});if(sc>aScore)aScore=sc;}
+        });
+      });
+      if(items.length){items.sort(function(x,y){return y.score-x.score;});groups.push({a:a,items:items,score:aScore});n+=items.length;}
+    });
+    groups.sort(function(x,y){return ws.length?(y.score-x.score||x.a.title.localeCompare(y.a.title)):x.a.title.localeCompare(y.a.title);});
+    return {groups:groups,n:n};
+  }
+  var ARTS=null,CON=null,loading=null,ready=false,LIMIT=25,GLIMIT=8,showAll=false,showAllCon=false,cat="all",timer;
+  function load(){
+    if(!loading){status.textContent="Loading articles…";
+      loading=Promise.all([
+        fetch("./cv-articles.json").then(function(r){if(!r.ok)throw 0;return r.json();}),
+        fetch("./cv-concepts.json").then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;})
+      ]).then(function(d){ARTS=d[0];CON=d[1];Morph.prepareAll(ARTS,CON,CATS.map(function(c){return c[0];}),function(){ready=true;countChips();render();});})
+        .catch(function(){loading=null;status.textContent="Could not load the article index. Please try again.";});}
+    return loading;
+  }
+  function countChips(){
+    if(!CON)return;
+    Array.prototype.forEach.call(chips.querySelectorAll(".cvfw-chip"),function(b){
+      var k=b.getAttribute("data-cat"),n=0;
+      CON.forEach(function(a){CATS.forEach(function(c){if(k==="all"||k===c[0])n+=(a[c[0]]||[]).length;});});
+      if(!b.querySelector(".n"))b.insertAdjacentHTML("beforeend",'<span class="n">'+n+'</span>');
+    });
+  }
+  function clearResults(){
+    list.hidden=true;list.innerHTML="";more.hidden=true;resH.hidden=true;
+    conH.hidden=conList.hidden=conMore.hidden=true;conList.innerHTML="";
+    fwClear();
+  }
+  function renderConcepts(ws){
+    if(!CON){conH.hidden=conList.hidden=conMore.hidden=true;return null;}
+    var r=searchConcepts(CON,input.value,cat),g=showAllCon?r.groups:r.groups.slice(0,GLIMIT);
+    conH.hidden=false;conList.hidden=false;
+    conH.textContent=(cat==="all"?"Named ideas":CATS.filter(function(c){return c[0]===cat;})[0][1].replace(/y$/,"ie")+"s")+" — "+r.n+" in "+r.groups.length+" article"+(r.groups.length===1?"":"s");
+    conList.innerHTML=g.length?g.map(function(x){
+      return '<li><a href="'+esc(x.a.url)+'" target="_blank" rel="noopener">'+esc(x.a.title)+'</a><ul class="cvfw-items">'+
+        x.items.map(function(i){return '<li><span class="cvfw-tag">'+CATN[i.c]+'</span><b>'+hl(i.it.name,ws)+'</b>'+(i.it.note?' — '+hl(i.it.note,ws):'')+'</li>';}).join("")+'</ul></li>';
+    }).join(""):'<li><p>No '+(cat==="all"?"named ideas":esc(conH.textContent.split(" — ")[0].toLowerCase()))+' match those words.</p></li>';
+    conMore.hidden=!(r.groups.length>g.length);conMore.textContent="Show all "+r.groups.length+" articles";
+    return r;
+  }
+  function render(){
+    if(onlyStop(input.value)){clearResults();conList.hidden=false;conList.innerHTML='<li><p>No results.</p></li>';status.textContent="0 results";return;}
+    var ws=terms(input.value),missing=missingWords(ws);
+    if(missing.length){clearResults();status.textContent=missingMessage(missing);return;}
+    fwApply(ws);
+    if(!ready){status.textContent="Loading articles…";return;}
+    if(cat!=="all"){
+      list.hidden=true;list.innerHTML="";more.hidden=true;resH.hidden=true;
+      var rc=renderConcepts(ws);
+      status.textContent=rc?(ws.length?"Searching "+conH.textContent.split(" — ")[0].toLowerCase()+" only.":"Browsing "+conH.textContent.split(" — ")[0].toLowerCase()+". Type to narrow."):"Could not load the extracted ideas.";
+      return;
+    }
+    if(!ws.length){clearResults();status.textContent="";return;}
+      
+      
+    if(ws.length)renderConcepts(ws);else{conH.hidden=conList.hidden=conMore.hidden=true;}
+    var r=search(ARTS,input.value),shown=showAll?r:r.slice(0,LIMIT);
+    status.textContent=r.length+" of "+ARTS.length+" articles match"+(r.length>shown.length?" (showing "+shown.length+")":"");
+    list.hidden=false;resH.hidden=!ws.length;resH.textContent="Articles — "+r.length;
+    list.innerHTML=shown.length?shown.map(function(x){return '<li><a href="'+esc(x.a.url)+'" target="_blank" rel="noopener">'+esc(x.a.title)+'</a>'+(x.inTitle?'<span class="cvfw-tag">in title</span>':'')+'<p>'+snippet(x.a,ws)+'</p></li>';}).join(""):'<li><p>No linked article contains all of those words.</p></li>';
+    more.hidden=!(r.length>shown.length);more.textContent="Show all "+r.length+" results";
+  }
+  function setCat(k){
+    cat=k;showAllCon=false;
+    Array.prototype.forEach.call(chips.querySelectorAll(".cvfw-chip"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-cat")===k?"true":"false");});
+  }
+  function syncUrl(){
+    try{var u=new URL(location.href),v=input.value.trim();
+      if(v)u.searchParams.set("fwq",v);else u.searchParams.delete("fwq");
+      if(cat!=="all")u.searchParams.set("fwc",cat);else u.searchParams.delete("fwc");
+      if(v||cat!=="all")u.hash="cvfw-search";
+      history.replaceState(null,"",u);}catch(e){}
+  }
+  function schedule(){clearTimeout(timer);timer=setTimeout(function(){render();syncUrl();},120);}
+  input.addEventListener("input",function(){showAll=false;showAllCon=false;if(!missingWords(terms(input.value)).length)load();schedule();});
+  input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();return;}if(e.key==="Escape"){input.value="";showAll=false;showAllCon=false;render();syncUrl();}});
+  more.addEventListener("click",function(){showAll=true;render();});
+  conMore.addEventListener("click",function(){showAllCon=true;render();});
+  chips.addEventListener("click",function(e){
+    var b=e.target.closest(".cvfw-chip");if(!b)return;
+    setCat(b.getAttribute("data-cat"));
+    if(missingWords(terms(input.value)).length){render();syncUrl();return;}
+    load().then(function(){render();syncUrl();});
+    if(ARTS){render();syncUrl();}
+  });
+  var q0=null,c0=null;try{var sp=new URLSearchParams(location.search);q0=sp.get("fwq");c0=sp.get("fwc");}catch(e){}
+  if(c0&&CATN[c0])setCat(c0);
+  if(q0)input.value=q0;
+  if((q0&&!missingWords(terms(q0)).length)||(c0&&CATN[c0]&&!missingWords(terms(q0||"")).length))load();
+  else if(q0)render();
+})();
+</script>
 </body>
 </html>
