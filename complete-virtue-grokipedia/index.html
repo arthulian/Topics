@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete Virtue — Grokipedia</title>
+<meta name="description" content="Complete Virtue, with each linked term opening its Grokipedia article.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('topics-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>
+:root{--bg:#f6f5f2;--bg-grad:#efece6;--surface:#fff;--surface-2:#faf9f7;--text:#1c1b1f;--muted:#57534e;--border:#e4e0d9;
+--shadow:0 1px 2px rgba(28,25,23,.06),0 2px 8px rgba(28,25,23,.05);--shadow-h:0 6px 20px rgba(28,25,23,.10),0 2px 6px rgba(28,25,23,.06);
+--focus:#2563eb;--link:#1d4ed8;--radius:14px;--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[data-theme=dark]{--bg:#121216;--bg-grad:#17171d;--surface:#1c1c23;--surface-2:#22222a;--text:#ecebf0;--muted:#a8a6b3;--border:#2f2f3a;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-h:0 8px 24px rgba(0,0,0,.45);--focus:#93c5fd;--link:#93c5fd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:16px/1.65 var(--sans);color:var(--text);background:linear-gradient(180deg,var(--bg),var(--bg-grad)) fixed;-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:12px 24px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.bar .back{font-size:14px;color:var(--muted);text-decoration:none}.bar .back:hover{color:var(--text)}
+.bar .sp{flex:1}
+.btn{font:500 13px var(--sans);color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover{box-shadow:var(--shadow-h)}
+.wrap{max-width:1060px;margin:0 auto;padding:48px 24px 80px}
+header.hero{text-align:center;margin-bottom:36px}
+.hero .eyebrow{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font:650 clamp(40px,7vw,64px)/1.05 var(--serif);margin:10px 0 14px;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden;border-top:4px solid var(--accent)}
+.head{box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer}
+.head:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.head .num{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:10px;color:#fff;background:var(--accent);font:650 18px var(--serif)}
+.head h2{flex:1;margin:0;font:650 clamp(20px,3vw,26px)/1.2 var(--serif)}
+.head h2 a{color:inherit;text-decoration:none}
+.head h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.chev{color:var(--muted);transition:transform .25s}
+.head[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.content{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease}
+.panel.closed .content{grid-template-rows:0fr}
+.content>.grid{overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;padding:0 24px}
+.panel:not(.closed) .grid{padding-bottom:24px}
+.card{background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:16px 18px}
+.card h3{margin:0 0 8px;font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+[data-theme=dark] .card h3{filter:brightness(1.35)}
+.card ul{margin:0;padding-left:20px}.card li{margin:8px 0}.card li::marker{color:var(--accent)}
+.card li a,.map a{color:var(--link);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.gloss h2{font:650 26px var(--serif);margin:40px 0 14px;text-align:center}
+.table-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);background:var(--surface)}
+table{width:100%;border-collapse:collapse;min-width:46rem;background:var(--surface)}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--surface-2);font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);position:sticky;top:0}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:48px}
+footer a{color:inherit}
+.cvfw{--cvfw-accent:#1d4ed8;background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cvfw-accent);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 22px;overflow:hidden}
+[data-theme=dark] .cvfw{--cvfw-accent:#93c5fd}
+.cvfw h2{margin:0;padding:20px 24px 0;font:650 clamp(20px,3vw,26px)/1.2 var(--serif)}
+.cvfw-body{padding:16px 24px 20px}
+.cvfw-field{position:relative}
+.cvfw-field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
+.cvfw-field input{width:100%;font:16px/1.4 var(--sans);color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:10px 16px 10px 40px;box-shadow:var(--shadow);-webkit-appearance:none;appearance:none}
+.cvfw-field input::placeholder{color:var(--muted)}
+.cvfw-field input:focus{outline:none;border-color:var(--cvfw-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--cvfw-accent) 22%,transparent)}
+.cvfw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.cvfw-chip{font:500 13px var(--sans);color:var(--muted);background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer;line-height:1.2}
+.cvfw-chip:hover{color:var(--text);border-color:var(--cvfw-accent)}
+.cvfw-chip[aria-pressed=true]{background:var(--cvfw-accent);border-color:var(--cvfw-accent);color:#fff}
+[data-theme=dark] .cvfw-chip[aria-pressed=true]{color:#121216}
+.cvfw-status{margin:10px 2px 0;min-height:1.2em;color:var(--muted);font:500 13px var(--sans)}
+.cvfw-chip .n{font-weight:500;opacity:.75;margin-left:4px}
+.cvfw-sub{margin:16px 2px 0;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cvfw-sub[hidden],.cvfw-res[hidden],.cvfw-more[hidden]{display:none}
+.cvfw-res{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.cvfw-res>li{position:relative;background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--cvfw-accent);border-radius:10px;padding:12px 16px;overflow-wrap:anywhere}
+.cvfw-res a{font-weight:600;color:var(--link);text-decoration:none}
+.cvfw-res a:hover{text-decoration:underline;text-underline-offset:3px}
+.cvfw-tag{display:inline-block;margin-left:8px;font:600 11px var(--sans);padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--cvfw-accent) 16%,transparent);vertical-align:2px}
+.cvfw-res p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.cvfw-more{margin-top:12px}
+.cvfw-items{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.cvfw-res .cvfw-items li{background:none;border:0;border-radius:0;padding:0;color:var(--muted);font-size:14px;line-height:1.45}
+.cvfw-items b{color:var(--text);font-weight:600}
+.cvfw-items .cvfw-tag{margin:0 6px 0 0}
+mark.fw-hit{background:#fde047;color:#111;border-radius:3px;padding:0 1px;scroll-margin-top:90px}
+[data-theme=dark] mark.fw-hit{background:#facc15;color:#121216}
+mark.fw-hit.fw-cur{outline:2px solid var(--cvfw-accent,#1d4ed8);outline-offset:1px}
+.cvfw-fw{margin:14px 0 0;background:var(--surface-2);border:1px solid var(--border);border-left:3px solid #eab308;border-radius:10px;padding:10px 14px}
+.cvfw-fw[hidden]{display:none}
+.fw-hide{display:none!important}
+.fw-only{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 22px;margin:0 0 22px}
+.fw-only[hidden]{display:none}
+.fw-only{display:grid;gap:10px}
+.fw-only p{margin:0;line-height:1.55}
+.fw-only .fw-h2{font:650 20px/1.25 var(--serif)}
+.fw-only .fw-h3{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cvfw-fw ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;max-height:260px;overflow:auto}
+.cvfw-fw li button{all:unset;cursor:pointer;display:block;font-size:14px;line-height:1.45;color:var(--text);overflow-wrap:anywhere}
+.cvfw-fw li button:hover,.cvfw-fw li button:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.cvfw-fw .sec{display:block;font:600 11px var(--sans);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.cvfw-fw mark{background:color-mix(in srgb,#eab308 40%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.cvfw-res mark,.cvfw-items mark{background:color-mix(in srgb,var(--cvfw-accent) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+@media (max-width:600px){.wrap{padding-top:32px}.head{padding:16px}.grid{padding:0 16px;grid-template-columns:1fr}.panel:not(.closed) .grid{padding-bottom:16px}.cvfw h2{padding:16px 16px 0;font-size:20px}.cvfw-body{padding:12px 16px 16px}}
+@media print{.bar,.cvfw{display:none}.panel.closed .content{grid-template-rows:1fr}.panel{break-inside:avoid;box-shadow:none}tr.fw-hide{display:table-row!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.decentering h4{margin:12px 0 4px;font:650 .9rem var(--sans)}
+[data-verbatim-framework] h3{text-transform:none}
+[data-verbatim-framework] p{margin:8px 0}
+[data-verbatim-framework] p a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+[data-verbatim-framework].decentering section{margin:10px 0}
+[data-verbatim-framework].decentering section h4,[data-verbatim-framework].decentering section p{display:inline;margin:0}
+</style>
+<style id="topics-nav-style">
+#topics-nav{background:#1f2328;font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",Inter,sans-serif;position:relative;z-index:50;border:0;box-shadow:none;padding:0;box-sizing:border-box;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw)}
+#topics-nav .tn-in{max-width:1120px;margin:0 auto;padding:.45rem 1rem .7rem;display:flex;flex-direction:column;align-items:flex-start;gap:.3rem}
+#topics-nav .tn-head{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .9rem;width:100%}
+#topics-nav .tn-key{flex:1 0 100%;color:#8b949e;font-size:12px;font-weight:400;letter-spacing:.01em}
+#topics-nav .tn-home{color:#fff;font-weight:700;text-decoration:none;letter-spacing:.02em}
+#topics-nav .tn-cols{display:flex;flex-direction:column;align-items:stretch;width:min(100%,34rem);gap:0;border:0;font-size:17px}
+#topics-nav .tn-row{display:flex;align-items:stretch;min-height:44px}
+#topics-nav a.tn-l{display:flex;align-items:center;box-sizing:border-box;min-height:44px;color:#7cc4ff;text-decoration:underline;text-underline-offset:2px;padding:0 .4rem;border-radius:6px;white-space:nowrap}
+#topics-nav a.tn-l:hover{background:#30363d;color:#7cc4ff}#topics-nav a.tn-l:visited,#topics-nav a.tn-l:visited:hover{color:#7cc4ff}
+#topics-nav a.tn-l[aria-current=page],#topics-nav a.tn-l[aria-current=page]:visited,#topics-nav a.tn-l[aria-current=page]:hover{background:transparent;color:#7cc4ff}
+#topics-nav .tn-line{flex:1 1 3rem;align-self:center;height:2px;margin:0 .55rem;min-width:2rem;background:repeating-linear-gradient(90deg,#c9d1d9 0 4px,transparent 4px 8px)}
+#topics-nav a.tn-r{flex:0 0 9.5rem;min-height:44px}
+#topics-nav .tn-foot{display:flex;flex-wrap:nowrap;align-items:stretch;gap:.45rem;margin-top:.85rem;padding:0;border:0;box-shadow:none;width:min(100%,34rem);font-size:17px}
+#topics-nav .tn-dot{color:#6e7681;display:flex;align-items:center;padding:0 .15rem}
+#topics-nav .theme-btn{margin-left:auto}
+@media (max-width:600px){#topics-nav .tn-in{padding:.35rem .4rem .5rem}#topics-nav .tn-cols,#topics-nav .tn-foot{width:100%;font-size:18px}#topics-nav .tn-line{margin:0 .28rem;min-width:.85rem}#topics-nav a.tn-r{flex-basis:8.4rem}#topics-nav a.tn-l{padding:0 .22rem}#topics-nav .tn-foot{gap:.3rem}#topics-nav .tn-dot{padding:0}}
+@media (max-width:360px){#topics-nav .tn-in{padding:.3rem .3rem .45rem}#topics-nav .tn-cols,#topics-nav .tn-foot{font-size:17px}#topics-nav .tn-line{margin:0 .18rem;min-width:.65rem}#topics-nav a.tn-r{flex-basis:8rem}#topics-nav .tn-foot{gap:.2rem}}
+@media print{#topics-nav{display:none}}
+
+#topics-nav .theme-btn{margin-left:auto;background:transparent;color:#c9d1d9;border:1px solid #444c56;border-radius:8px;padding:.4rem .75rem;font:500 14px system-ui,sans-serif;cursor:pointer}#topics-nav .theme-btn:hover{background:#30363d;color:#fff}
+</style></head>
+<body><nav id="topics-nav" aria-label="Internal Links pages"><div class="tn-in"><div class="tn-head"><a class="tn-home" href="https://home.auroraash12.chatgpt.site/">Internal Links</a><button class="theme-btn" id="toolbar-theme" aria-label="Toggle dark mode">&#9680; Theme</button></div><div class="tn-cols"><div class="tn-row"><a class="tn-l" href="https://reading-list.auroraash12.chatgpt.site/">Wiki Topics</a><span class="tn-line" aria-hidden="true"></span><a class="tn-l tn-r" href="https://list.auroraash12.chatgpt.site/">Grokp Topics</a></div><div class="tn-row"><a class="tn-l" href="https://silver-kangaroo-249aaf.netlify.app/glossary2/">Topics &amp; Synonyms</a></div><div class="tn-row" aria-hidden="true"></div><div class="tn-row"><a class="tn-l" href="https://complete-virtue.auroraash12.chatgpt.site/">CV Wikipedia</a><span class="tn-line" aria-hidden="true"></span><a class="tn-l tn-r" href="https://complete-virtue-grokipedia.auroraash12.chatgpt.site/" aria-current="page">CV Grokipedia</a></div><div class="tn-row"><a class="tn-l" href="https://silver-kangaroo-249aaf.netlify.app/glossary/">CV Synonyms</a></div></div><div class="tn-foot"><a class="tn-l" href="https://ethics-outline.auroraash12.chatgpt.site/">Ethics Outline</a><span class="tn-dot" aria-hidden="true">·</span><a class="tn-l" href="https://gods-family.auroraash12.chatgpt.site/">God's Family</a><span class="tn-dot" aria-hidden="true">·</span><a class="tn-l" href="https://silver-kangaroo-249aaf.netlify.app/woeih/">WOEIH</a></div></div><script>document.getElementById("toolbar-theme").addEventListener("click",function(){document.getElementById("theme")?.click();});</script></nav>
+<div class="bar">
+<a class="back" href="https://home.auroraash12.chatgpt.site/">&larr; Internal Links</a><span class="sp"></span>
+<button class="btn" id="all">Collapse all</button>
+<button class="btn" id="theme" aria-label="Toggle dark mode">&#9680; Theme</button>
+</div>
+<main class="wrap">
+<header class="hero">
+<div class="eyebrow">A framework for character</div>
+<h1>CV Grokipedia</h1>
+<p>The same framework. Each linked term opens its Grokipedia article.</p>
+</header>
+<section class="cvfw" id="cvfw-search" aria-labelledby="cvfw-h">
+<h2 id="cvfw-h">Search linked articles</h2>
+<div class="cvfw-body">
+<div class="cvfw-field" role="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="cvfw-q" type="search" placeholder="e.g. fear, self, virtue" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search linked articles" aria-describedby="cvfw-status">
+</div>
+<div class="cvfw-chips" id="cvfw-chips" role="group" aria-label="Filter by category">
+<button type="button" class="cvfw-chip" data-cat="all" aria-pressed="true">All</button>
+<button type="button" class="cvfw-chip" data-cat="coined_terms" aria-pressed="false">Coined terms</button>
+<button type="button" class="cvfw-chip" data-cat="concepts" aria-pressed="false">Concepts</button>
+<button type="button" class="cvfw-chip" data-cat="axioms" aria-pressed="false">Standards</button>
+<button type="button" class="cvfw-chip" data-cat="principles" aria-pressed="false">Principles</button>
+<button type="button" class="cvfw-chip" data-cat="methods" aria-pressed="false">Methods</button>
+<button type="button" class="cvfw-chip" data-cat="theories_models" aria-pressed="false">Theories/Models</button>
+</div>
+<p class="cvfw-status" id="cvfw-status" aria-live="polite"></p>
+<p class="cvfw-sub" id="cvfw-con-h" hidden>Named ideas</p>
+<ul class="cvfw-res" id="cvfw-con" hidden></ul>
+<button class="btn cvfw-more" type="button" id="cvfw-con-more" hidden>Show all</button>
+<p class="cvfw-sub" id="cvfw-res-h" hidden>Articles</p>
+<ul class="cvfw-res" id="cvfw-res" hidden></ul>
+<button class="btn cvfw-more" type="button" id="cvfw-more" hidden>Show all results</button>
+</div>
+</section>
+<section class="panel" id="s1" style="--accent:#7c3aed"><div class="head" role="button" tabindex="0" aria-expanded="true"><span class="num">1.</span> <h2><a href="https://grokipedia.com/page/Integrity" data-gp="Integrity" target="_blank" rel="noopener noreferrer">Integrity of Belief and Conduct</a></h2><span class="chev" aria-hidden="true">&#9662;</span></div><div class="content"><div class="grid"><article class="card" data-verbatim-framework=""><h3>1.1 <strong><a href="https://grokipedia.com/page/Evidentialism" data-gp="Evidentialism" target="_blank" rel="noopener noreferrer">Belief Evaluation</a></strong></h3><p>Test each premise against an <a href="https://grokipedia.com/page/Impartiality" data-gp="Impartiality" target="_blank" rel="noopener noreferrer">impartial</a> standard applied proportionally to all, ensuring that there is alignment between each <a href="https://grokipedia.com/page/Inference" data-gp="Inference" target="_blank" rel="noopener noreferrer">inference</a> and the <a href="https://grokipedia.com/page/Empirical_evidence" data-gp="Empirical evidence" target="_blank" rel="noopener noreferrer">empirical evidence</a>.</p></article>
+<article class="card" data-verbatim-framework=""><h3>1.2 <strong><a href="https://grokipedia.com/page/Accountability" data-gp="Accountability" target="_blank" rel="noopener noreferrer">Conduct Accountability</a></strong></h3><p><a href="https://grokipedia.com/page/Suum_cuique" data-gp="Suum cuique" target="_blank" rel="noopener noreferrer">Render to each and all what is due to them</a> (their rights and duties) in proportion to their <a href="https://grokipedia.com/page/Agency_(philosophy)" data-gp="Agency (philosophy)" target="_blank" rel="noopener noreferrer">functional agency</a> (or an accurate expectation of it). <a href="https://grokipedia.com/page/Equity_(law)" data-gp="Equity (law)" target="_blank" rel="noopener noreferrer">Equity</a> (reasonableness) covers irregular cases so that each ordinance is framed to fit the circumstances.</p></article></div></div></section><section class="panel" id="s2" style="--accent:#0891b2"><div class="head" role="button" tabindex="0" aria-expanded="true"><span class="num">2.</span> <h2><a href="https://grokipedia.com/page/Emotional_self-regulation" data-gp="Emotional self-regulation" target="_blank" rel="noopener noreferrer">Emotional Regulation</a></h2><span class="chev" aria-hidden="true">&#9662;</span></div><div class="content"><div class="grid"><article class="card decentering" id="decentering" data-verbatim-framework=""><h3>2.1 <strong><a href="https://grokipedia.com/page/Mindfulness" data-gp="Mindfulness" target="_blank" rel="noopener noreferrer">Decentering</a></strong></h3><section aria-labelledby="cognitive-decentering"><h4 id="cognitive-decentering">Cognitive Decentering:</h4> <p><a href="https://grokipedia.com/page/psychological_distance" data-gp="Psychological distance" target="_blank" rel="noopener noreferrer">Distance yourself</a> from negative thoughts, recognizing how emotional states amplify biases and distort <a href="https://grokipedia.com/page/Schema_(psychology)" data-gp="Schema (psychology)" target="_blank" rel="noopener noreferrer">your narratives</a>, which fuel rumination.</p></section><section aria-labelledby="interoceptive-decentering"><h4 id="interoceptive-decentering">Interoceptive Decentering:</h4> <p>Register <a href="https://grokipedia.com/page/Interoception" data-gp="Interoception" target="_blank" rel="noopener noreferrer">internal bodily sensations</a> as raw, transient data in order to <a href="https://grokipedia.com/page/Inhibitory_control" data-gp="Inhibitory control" target="_blank" rel="noopener noreferrer">inhibit</a> automatic impulses and ingrained <a href="https://grokipedia.com/page/Habit" data-gp="Habit" target="_blank" rel="noopener noreferrer">habits</a>.</p></section><section aria-labelledby="fawning-awareness"><h4 id="fawning-awareness">Fawning Awareness:</h4> <p>Recognize that <a href="https://grokipedia.com/page/Compliance_(psychology)" data-gp="Compliance (psychology)" target="_blank" rel="noopener noreferrer">submissive compliance</a> is a <a href="https://grokipedia.com/page/Defence_mechanism" data-gp="Defence mechanism" target="_blank" rel="noopener noreferrer">threat-driven compulsion</a> to appease others. It often masquerades as <a href="https://grokipedia.com/page/People-pleasing" data-gp="People-pleasing" target="_blank" rel="noopener noreferrer">people-pleasing</a> or peacekeeping.</p></section></article>
+<article class="card" data-verbatim-framework=""><h3>2.2 <strong><a href="https://grokipedia.com/page/Acceptance" data-gp="Acceptance" target="_blank" rel="noopener noreferrer">Acceptance and Recovery</a></strong></h3><p>Let go of the <a href="https://grokipedia.com/page/Personal_fable" data-gp="Personal fable" target="_blank" rel="noopener noreferrer">pretense of invulnerability</a>. Recognize that human <a href="https://grokipedia.com/page/Interdependence_theory" data-gp="Interdependence theory" target="_blank" rel="noopener noreferrer">interdependence</a> requires mutual <a href="https://grokipedia.com/page/Cooperation" data-gp="Cooperation" target="_blank" rel="noopener noreferrer">cooperation</a> throughout all stages of life, not just in childhood or old age.</p><p>Treat planned recovery and rest as essential maintenance needed for sustained performance. The <a href="https://grokipedia.com/page/Stress_(biology)" data-gp="Stress (biology)" target="_blank" rel="noopener noreferrer">exhaustion stage</a> should not reduce the gains achieved. Your body should recover and remain <a href="https://grokipedia.com/page/Supercompensation" data-gp="Supercompensation" target="_blank" rel="noopener noreferrer">above the original baseline</a>.</p></article>
+<article class="card" data-verbatim-framework=""><h3>2.3 <strong><a href="https://grokipedia.com/page/Stress_management" data-gp="Stress management" target="_blank" rel="noopener noreferrer">Stress Triage</a></strong></h3><p>Under acute or overwhelming pressure: set <a href="https://grokipedia.com/page/Personal_boundaries" data-gp="Personal boundaries" target="_blank" rel="noopener noreferrer">healthy boundaries</a> and disengage. Protecting your <a href="https://grokipedia.com/page/value_(ethics)" data-gp="Value (ethics)" target="_blank" rel="noopener noreferrer">personal values</a> from being compromised or violated.</p><p>Under mild or moderate pressure: push your boundaries using <a href="https://grokipedia.com/page/Exposure_therapy" data-gp="Exposure therapy" target="_blank" rel="noopener noreferrer">controlled exposure techniques</a> to <a href="https://grokipedia.com/page/Cognitive_reframing" data-gp="Cognitive reframing" target="_blank" rel="noopener noreferrer">reframe</a> risk as a manageable challenge. <a href="https://grokipedia.com/page/Goal_setting" data-gp="Goal setting" target="_blank" rel="noopener noreferrer">Set goals</a> at slightly more than you can handle but avoiding <a href="https://grokipedia.com/page/Occupational_burnout" data-gp="Occupational burnout" target="_blank" rel="noopener noreferrer">burnout</a>. This fosters <a href="https://grokipedia.com/page/Motivation" data-gp="Motivation" target="_blank" rel="noopener noreferrer">motivation</a> since the goal is in achievable.</p></article></div></div></section><section class="panel" id="s3" style="--accent:#d97706"><div class="head" role="button" tabindex="0" aria-expanded="true"><span class="num">3.</span> <h2><a href="https://grokipedia.com/page/Self-concept" data-gp="Self-concept" target="_blank" rel="noopener noreferrer">Self-Concept</a></h2><span class="chev" aria-hidden="true">&#9662;</span></div><div class="content"><div class="grid"><article class="card" data-verbatim-framework=""><h3>3.1 <strong><a href="https://grokipedia.com/page/Self-esteem" data-gp="Self-esteem" target="_blank" rel="noopener noreferrer">Self-Worth</a></strong></h3><p>Ground your human <a href="https://grokipedia.com/page/Dignity" data-gp="Dignity" target="_blank" rel="noopener noreferrer">dignity</a> in your capacity and determination for <a href="https://grokipedia.com/page/Arete" data-gp="Arete" target="_blank" rel="noopener noreferrer">moral excellence</a>.</p><p>Recognize that defensive self-sufficiency is <a href="https://grokipedia.com/page/Counterdependency" data-gp="Counterdependency" target="_blank" rel="noopener noreferrer">counterdependence</a> (the refusal of <a href="https://grokipedia.com/page/Attachment_theory" data-gp="Attachment theory" target="_blank" rel="noopener noreferrer">attachment</a> out of fear of <a href="https://grokipedia.com/page/Vulnerability" data-gp="Vulnerability" target="_blank" rel="noopener noreferrer">vulnerability</a>).</p><p>Develop a <a href="https://grokipedia.com/page/Mindset" data-gp="Mindset" target="_blank" rel="noopener noreferrer">growth mindset</a> by viewing setbacks as skill-deficit <a href="https://grokipedia.com/page/Corrective_feedback" data-gp="Feedback" target="_blank" rel="noopener noreferrer">feedback</a> rather than as personal flaws. Failures don't constitute grounds for <a href="https://grokipedia.com/page/Self-criticism" data-gp="Self-criticism" target="_blank" rel="noopener noreferrer">self-condemnation</a>.</p></article>
+<article class="card" data-verbatim-framework=""><h3>3.2 <strong><a href="https://grokipedia.com/page/Confidence" data-gp="Confidence" target="_blank" rel="noopener noreferrer">Self-Confidence Loop</a></strong></h3><p>A. <a href="https://grokipedia.com/page/Attribution_(psychology)" data-gp="Attribution (psychology)" target="_blank" rel="noopener noreferrer">Internalize achievements</a> (accomplished through deliberate effort) to cultivate <a href="https://grokipedia.com/page/Self-efficacy" data-gp="Self-efficacy" target="_blank" rel="noopener noreferrer">self-belief</a> and strengthen your <a href="https://grokipedia.com/page/Persistence_(psychology)" data-gp="Persistence (psychology)" target="_blank" rel="noopener noreferrer">perseverance</a>.</p><p>B. <a href="https://grokipedia.com/page/Overconfidence_effect" data-gp="Overconfidence effect" target="_blank" rel="noopener noreferrer">Proportion confidence</a> to your actual level of capability.</p><p>C. <a href="https://grokipedia.com/page/Belief_revision" data-gp="Belief revision" target="_blank" rel="noopener noreferrer">Update confidence</a> when new evidence indicates a change in your capabilities.</p><p>D. Use your confidence (grounded in the accurate appraisal of your capabilities) to take on <a href="https://grokipedia.com/page/Progressive_overload" data-gp="Progressive overload" target="_blank" rel="noopener noreferrer">progressively more challenging tasks</a>.</p></article></div></div></section><section class="panel" id="s4" style="--accent:#16a34a"><div class="head" role="button" tabindex="0" aria-expanded="true"><span class="num">4.</span> <h2><a href="https://grokipedia.com/page/Self-regulation_theory" data-gp="Self-regulation theory" target="_blank" rel="noopener noreferrer">Sustainable Action</a></h2><span class="chev" aria-hidden="true">&#9662;</span></div><div class="content"><div class="grid"><article class="card" data-verbatim-framework=""><h3>4.1 <strong><a href="https://grokipedia.com/page/Prioritization" data-gp="Prioritization" target="_blank" rel="noopener noreferrer">Strategic Focus</a></strong></h3><p>During <a href="https://grokipedia.com/page/Cognitive_load" data-gp="Cognitive load" target="_blank" rel="noopener noreferrer">cognitive overload</a>, set aside nonessential needs to refocus on <a href="https://grokipedia.com/page/Maslow's_hierarchy_of_needs" data-gp="Maslow's hierarchy of needs" target="_blank" rel="noopener noreferrer">basic needs</a> and prevent future <a href="https://grokipedia.com/page/Occupational_burnout" data-gp="Occupational burnout" target="_blank" rel="noopener noreferrer">burnout</a>. Recovery from exhaustion is fostered by doing what is undemanding and joyful. <a href="https://grokipedia.com/page/Sleep" data-gp="Sleep" target="_blank" rel="noopener noreferrer">Sleep</a> and <a href="https://grokipedia.com/page/Exercise" data-gp="Exercise" target="_blank" rel="noopener noreferrer">physical exercise</a> are the basis of recovery and should be prioritized initially.</p><p>Don’t <a href="https://grokipedia.com/page/Illusion_of_control" data-gp="Illusion of control" target="_blank" rel="noopener noreferrer">overestimate your ability to control events</a> and recognize that many outcomes depend on <a href="https://grokipedia.com/page/Uncertainty" data-gp="Uncertainty" target="_blank" rel="noopener noreferrer">unpredictable</a> external forces.</p></article>
+<article class="card" data-verbatim-framework=""><h3>4.2 Reverse Engineering</h3><p>Plan backwards from a desired outcome to map the exact chain of dependencies, locking in pre-decided actions ahead of time so you can execute smoothly without wasting mental energy on daily guesswork.</p></article>
+<article class="card" data-verbatim-framework=""><h3>4.3 <strong><a href="https://grokipedia.com/page/Persistence_(psychology)" data-gp="Persistence (psychology)" target="_blank" rel="noopener noreferrer">Sustainable Perseverance</a></strong></h3><p><a href="https://grokipedia.com/page/Persistence_(psychology)" data-gp="Persistence (psychology)" target="_blank" rel="noopener noreferrer">Perseverance</a> is sustained by the <a href="https://grokipedia.com/page/Mercy" data-gp="Mercy" target="_blank" rel="noopener noreferrer">mercy</a> of <a href="https://grokipedia.com/page/Self-compassion" data-gp="Self-compassion" target="_blank" rel="noopener noreferrer">self-compassion</a> (extending compassion to one's self in instances of perceived inadequacy, failure, or <a href="https://grokipedia.com/page/Vulnerability" data-gp="Vulnerability" target="_blank" rel="noopener noreferrer">vulnerability</a>).</p><p>Let your <a href="https://grokipedia.com/page/Start_with_Why" data-gp="Start with Why" target="_blank" rel="noopener noreferrer">underlying purpose (the why)</a> be the <a href="https://grokipedia.com/page/Motivation" data-gp="Motivation" target="_blank" rel="noopener noreferrer">motivation</a> behind your goals and methods (what and how), allowing you to become <a href="https://grokipedia.com/page/Nonattachment_(philosophy)" data-gp="Nonattachment (philosophy)" target="_blank" rel="noopener noreferrer">detached from specific outcomes</a>.</p><p>Build <a href="https://grokipedia.com/page/Psychological_resilience" data-gp="Psychological resilience" target="_blank" rel="noopener noreferrer">resilience</a> through <a href="https://grokipedia.com/page/Stress_exposure_training" data-gp="Stress exposure training" target="_blank" rel="noopener noreferrer">gradual, controlled exposure</a> to enough stress to develop <a href="https://grokipedia.com/page/Coping" data-gp="Coping" target="_blank" rel="noopener noreferrer">coping skills</a>. Increase the intensity once you demonstrate proficiency.</p><p>Set goals according to your <a href="https://grokipedia.com/page/value_(ethics)" data-gp="Value (ethics)" target="_blank" rel="noopener noreferrer">values</a> and carry them out responsibly, in the service of a <a href="https://grokipedia.com/page/Meaningful_life" data-gp="Meaningful life" target="_blank" rel="noopener noreferrer">meaningful life</a>. <a href="https://grokipedia.com/page/Acceptance_and_commitment_therapy" data-gp="Acceptance and commitment therapy" target="_blank" rel="noopener noreferrer">Creative hopelessness</a> is a technique used to give up ineffective approaches and facilitate <a href="https://grokipedia.com/page/Acceptance" data-gp="Acceptance" target="_blank" rel="noopener noreferrer">acceptance</a>.</p></article></div></div></section>
+<h2 class="gloss" id="term-mapping">Term Mapping</h2>
+<div class="table-scroll map"><table><thead><tr><th>Term</th><th>Type</th><th>Closest Wikipedia Article</th><th>Appears In</th><th>Notes</th></tr></thead><tbody><tr data-type="models"><td>Complete Virtue</td><td>Model</td><td><a href="https://grokipedia.com/page/Moral_character" data-gp="Moral character" target="_blank" rel="noopener noreferrer">Moral character</a></td><td>Title</td><td>Related article. The framework as a whole: a model of character</td></tr><tr data-type="coined"><td>Integrity of Belief and Conduct</td><td>Coined term (module)</td><td><a href="https://grokipedia.com/page/Integrity" data-gp="Integrity" target="_blank" rel="noopener noreferrer">Integrity</a></td><td>1</td><td>Related article. Consistency between what one believes and how one acts</td></tr><tr data-type="concepts"><td>Emotional Regulation</td><td>Concept (module)</td><td><a href="https://grokipedia.com/page/Emotional_self-regulation" data-gp="Emotional self-regulation" target="_blank" rel="noopener noreferrer">Emotional self-regulation</a></td><td>2</td><td>Direct match</td></tr><tr data-type="concepts"><td>Self-Concept</td><td>Concept (module)</td><td><a href="https://grokipedia.com/page/Self-concept" data-gp="Self-concept" target="_blank" rel="noopener noreferrer">Self-concept</a></td><td>3</td><td>Direct match</td></tr><tr data-type="coined"><td>Sustainable Action</td><td>Coined term (module)</td><td><a href="https://grokipedia.com/page/Self-regulation_theory" data-gp="Self-regulation theory" target="_blank" rel="noopener noreferrer">Self-regulation theory</a></td><td>4</td><td>Related article. Goal-directed action paced to preserve capacity</td></tr><tr data-type="methods"><td>Belief Evaluation</td><td>Method</td><td><a href="https://grokipedia.com/page/Evidentialism" data-gp="Evidentialism" target="_blank" rel="noopener noreferrer">Evidentialism</a></td><td>1 – Belief Evaluation</td><td>Related article. Beliefs justified by alignment with evidence</td></tr><tr data-type="standards"><td>Impartial standard</td><td>Standard</td><td><a href="https://grokipedia.com/page/Impartiality" data-gp="Impartiality" target="_blank" rel="noopener noreferrer">Impartiality</a></td><td>1 – Belief Evaluation</td><td>Direct match</td></tr><tr data-type="concepts"><td>Empirical evidence</td><td>Concept</td><td><a href="https://grokipedia.com/page/Empirical_evidence" data-gp="Empirical evidence" target="_blank" rel="noopener noreferrer">Empirical evidence</a></td><td>1 – Belief Evaluation</td><td>Direct match</td></tr><tr data-type="principles"><td>Conduct Accountability</td><td>Principle</td><td><a href="https://grokipedia.com/page/Accountability" data-gp="Accountability" target="_blank" rel="noopener noreferrer">Accountability</a></td><td>1 – Conduct Accountability</td><td>Related article</td></tr><tr data-type="principles"><td>Render to each what is due</td><td>Principle</td><td><a href="https://grokipedia.com/page/Suum_cuique" data-gp="Suum cuique" target="_blank" rel="noopener noreferrer">Suum cuique</a></td><td>1 – Conduct Accountability</td><td>Classical formula of justice (&quot;to each his own&quot;)</td></tr><tr data-type="concepts"><td>Moral and legal rights</td><td>Concept</td><td><a href="https://grokipedia.com/page/Natural_rights_and_legal_rights" data-gp="Natural rights and legal rights" target="_blank" rel="noopener noreferrer">Natural rights and legal rights</a></td><td>1 – Conduct Accountability</td><td>Direct match</td></tr><tr data-type="coined"><td>Functional agency</td><td>Coined term</td><td><a href="https://grokipedia.com/page/Agency_(philosophy)" data-gp="Agency (philosophy)" target="_blank" rel="noopener noreferrer">Agency (philosophy)</a></td><td>1 – Conduct Accountability</td><td>Related article. Agency as the measure of what is due</td></tr><tr data-type="principles"><td>Equity</td><td>Principle</td><td><a href="https://grokipedia.com/page/Equity_(law)" data-gp="Equity (law)" target="_blank" rel="noopener noreferrer">Equity (law)</a></td><td>1 – Conduct Accountability</td><td>Related article. No standalone article on Aristotle&#x27;s epieikeia</td></tr><tr data-type="coined"><td>Interoceptive Decentering</td><td>Coined term / Method</td><td><a href="https://grokipedia.com/page/Mindfulness" data-gp="Mindfulness" target="_blank" rel="noopener noreferrer">Mindfulness</a></td><td>2 – Interoceptive Decentering</td><td>Related article. Observing experience without automatic reaction</td></tr><tr data-type="methods"><td>Psychological distance</td><td>Method</td><td><a href="https://grokipedia.com/page/psychological_distance" data-gp="Psychological distance" target="_blank" rel="noopener noreferrer">Psychological distance</a></td><td>2 – Cognitive Decentering</td><td>Direct match</td></tr><tr data-type="concepts"><td>Assumptions</td><td>Concept</td><td><a href="https://grokipedia.com/page/Schema_(psychology)" data-gp="Schema (psychology)" target="_blank" rel="noopener noreferrer">Schema (psychology)</a></td><td>2 – Cognitive Decentering</td><td>Related article. Core beliefs shaping interpretation</td></tr><tr data-type="concepts"><td>Interoceptive sensations</td><td>Concept</td><td><a href="https://grokipedia.com/page/Interoception" data-gp="Interoception" target="_blank" rel="noopener noreferrer">Interoception</a></td><td>2 – Interoceptive Decentering</td><td>Related article. Sensing the body's internal state</td></tr><tr data-type="methods"><td>Inhibit automatic impulses</td><td>Method</td><td><a href="https://grokipedia.com/page/Inhibitory_control" data-gp="Inhibitory control" target="_blank" rel="noopener noreferrer">Inhibitory control</a></td><td>2 – Interoceptive Decentering</td><td>Related article. Withholding a prepotent response</td></tr><tr data-type="concepts"><td>Ingrained habits</td><td>Concept</td><td><a href="https://grokipedia.com/page/Habit" data-gp="Habit" target="_blank" rel="noopener noreferrer">Habit</a></td><td>2 – Interoceptive Decentering</td><td>Direct match</td></tr><tr data-type="concepts"><td>Defensive compulsion</td><td>Concept</td><td><a href="https://grokipedia.com/page/Defence_mechanism" data-gp="Defence mechanism" target="_blank" rel="noopener noreferrer">Defence mechanism</a></td><td>2 – Fawning Awareness</td><td>Related article</td></tr><tr data-type="concepts"><td>Submissive compliance</td><td>Concept</td><td><a href="https://grokipedia.com/page/Compliance_(psychology)" data-gp="Compliance (psychology)" target="_blank" rel="noopener noreferrer">Compliance (psychology)</a></td><td>2 – Fawning Awareness</td><td>Related article</td></tr><tr data-type="concepts"><td>People-pleasing</td><td>Concept</td><td><a href="https://grokipedia.com/page/People-pleasing" data-gp="People-pleasing" target="_blank" rel="noopener noreferrer">People-pleasing</a></td><td>2 – Fawning Awareness</td><td>Direct match</td></tr><tr data-type="methods"><td>Acceptance and Recovery</td><td>Method</td><td><a href="https://grokipedia.com/page/Acceptance" data-gp="Acceptance" target="_blank" rel="noopener noreferrer">Acceptance</a></td><td>2 – Acceptance and Recovery</td><td>Related article</td></tr><tr data-type="concepts"><td>Pretense of invulnerability</td><td>Concept</td><td><a href="https://grokipedia.com/page/Personal_fable" data-gp="Personal fable" target="_blank" rel="noopener noreferrer">Personal fable</a></td><td>2 – Acceptance and Recovery</td><td>Related article. Belief in one&#x27;s own invulnerability</td></tr><tr data-type="theories"><td>Interdependence</td><td>Theory</td><td><a href="https://grokipedia.com/page/Interdependence_theory" data-gp="Interdependence theory" target="_blank" rel="noopener noreferrer">Interdependence theory</a></td><td>2 – Acceptance and Recovery</td><td>Related article</td></tr><tr data-type="concepts"><td>Mutual cooperation</td><td>Concept</td><td><a href="https://grokipedia.com/page/Cooperation" data-gp="Cooperation" target="_blank" rel="noopener noreferrer">Cooperation</a></td><td>2 – Acceptance and Recovery</td><td>Direct match</td></tr><tr data-type="models"><td>Exhaustion stage</td><td>Model</td><td><a href="https://grokipedia.com/page/Stress_(biology)" data-gp="Stress (biology)" target="_blank" rel="noopener noreferrer">Stress (biology)</a></td><td>2 – Acceptance and Recovery</td><td>Links to the General adaptation syndrome section</td></tr><tr data-type="models"><td>Above the original equilibrium point</td><td>Model</td><td><a href="https://grokipedia.com/page/Supercompensation" data-gp="Supercompensation" target="_blank" rel="noopener noreferrer">Supercompensation</a></td><td>2 – Acceptance and Recovery</td><td>Recovery that rises above the starting baseline</td></tr><tr data-type="coined"><td>Stress Triage</td><td>Coined term / Method</td><td><a href="https://grokipedia.com/page/Stress_management" data-gp="Stress management" target="_blank" rel="noopener noreferrer">Stress management</a></td><td>2 – Stress Triage</td><td>Related article. Matching the response to pressure intensity</td></tr><tr data-type="concepts"><td>Personal boundaries</td><td>Concept</td><td><a href="https://grokipedia.com/page/Personal_boundaries" data-gp="Personal boundaries" target="_blank" rel="noopener noreferrer">Personal boundaries</a></td><td>2 – Stress Triage</td><td>Direct match</td></tr><tr data-type="concepts"><td>Personal values</td><td>Concept</td><td><a href="https://grokipedia.com/page/value_(ethics)" data-gp="Value (ethics)" target="_blank" rel="noopener noreferrer">Value (ethics)</a></td><td>2 – Stress Triage; 4 – Committed Action</td><td>Direct match</td></tr><tr data-type="methods"><td>Controlled exposure techniques</td><td>Method</td><td><a href="https://grokipedia.com/page/Exposure_therapy" data-gp="Exposure therapy" target="_blank" rel="noopener noreferrer">Exposure therapy</a></td><td>2 – Stress Triage</td><td>Direct match</td></tr><tr data-type="methods"><td>Reframing risk as a challenge</td><td>Method</td><td><a href="https://grokipedia.com/page/Cognitive_reframing" data-gp="Cognitive reframing" target="_blank" rel="noopener noreferrer">Cognitive reframing</a></td><td>2 – Stress Triage</td><td>Direct match</td></tr><tr data-type="theories"><td>Goal slightly beyond reach</td><td>Theory</td><td><a href="https://grokipedia.com/page/Goal_setting" data-gp="Goal setting" target="_blank" rel="noopener noreferrer">Goal setting</a></td><td>2 – Stress Triage</td><td>Related article. Challenging but attainable goals (Locke)</td></tr><tr data-type="concepts"><td>Motivation</td><td>Concept</td><td><a href="https://grokipedia.com/page/Motivation" data-gp="Motivation" target="_blank" rel="noopener noreferrer">Motivation</a></td><td>2 – Stress Triage</td><td>Direct match</td></tr><tr data-type="concepts"><td>Self-Worth</td><td>Concept</td><td><a href="https://grokipedia.com/page/Self-esteem" data-gp="Self-esteem" target="_blank" rel="noopener noreferrer">Self-esteem</a></td><td>3 – Self-Worth</td><td>Self-worth redirects here</td></tr><tr data-type="concepts"><td>Human dignity</td><td>Concept</td><td><a href="https://grokipedia.com/page/Dignity" data-gp="Dignity" target="_blank" rel="noopener noreferrer">Dignity</a></td><td>3 – Self-Worth</td><td>Direct match</td></tr><tr data-type="concepts"><td>Moral excellence</td><td>Concept</td><td><a href="https://grokipedia.com/page/Arete" data-gp="Arete" target="_blank" rel="noopener noreferrer">Arete</a></td><td>3 – Self-Worth</td><td>Greek virtue/excellence</td></tr><tr data-type="concepts"><td>Counterdependence</td><td>Concept</td><td><a href="https://grokipedia.com/page/Counterdependency" data-gp="Counterdependency" target="_blank" rel="noopener noreferrer">Counterdependency</a></td><td>3 – Self-Worth</td><td>Direct match</td></tr><tr data-type="theories"><td>Attachment</td><td>Theory</td><td><a href="https://grokipedia.com/page/Attachment_theory" data-gp="Attachment theory" target="_blank" rel="noopener noreferrer">Attachment theory</a></td><td>3 – Self-Worth</td><td>Direct match</td></tr><tr data-type="concepts"><td>Vulnerability</td><td>Concept</td><td><a href="https://grokipedia.com/page/Vulnerability" data-gp="Vulnerability" target="_blank" rel="noopener noreferrer">Vulnerability</a></td><td>3 – Self-Worth</td><td>Direct match</td></tr><tr data-type="theories"><td>Growth mindset</td><td>Theory</td><td><a href="https://grokipedia.com/page/Mindset" data-gp="Mindset" target="_blank" rel="noopener noreferrer">Mindset</a></td><td>3 – Self-Worth</td><td>Links to the Fixed and growth mindset section</td></tr><tr data-type="coined"><td>Skill-deficit feedback</td><td>Coined term</td><td><a href="https://grokipedia.com/page/Corrective_feedback" data-gp="Feedback" target="_blank" rel="noopener noreferrer">Feedback</a></td><td>3 – Self-Worth</td><td>Related article</td></tr><tr data-type="concepts"><td>Self-condemnation</td><td>Concept</td><td><a href="https://grokipedia.com/page/Self-criticism" data-gp="Self-criticism" target="_blank" rel="noopener noreferrer">Self-criticism</a></td><td>3 – Self-Worth</td><td>Related article</td></tr><tr data-type="methods"><td>Internalizing achievements</td><td>Method</td><td><a href="https://grokipedia.com/page/Attribution_(psychology)" data-gp="Attribution (psychology)" target="_blank" rel="noopener noreferrer">Attribution (psychology)</a></td><td>3 – Self-Confidence Loop (A)</td><td>Related article. Internal attribution of success</td></tr><tr data-type="theories"><td>Self-belief</td><td>Theory</td><td><a href="https://grokipedia.com/page/Self-efficacy" data-gp="Self-efficacy" target="_blank" rel="noopener noreferrer">Self-efficacy</a></td><td>3 – Self-Confidence Loop (A)</td><td>Direct match</td></tr><tr data-type="concepts"><td>Perseverance</td><td>Concept</td><td><a href="https://grokipedia.com/page/Persistence_(psychology)" data-gp="Persistence (psychology)" target="_blank" rel="noopener noreferrer">Persistence (psychology)</a></td><td>3 – Self-Confidence Loop (A); 4 – Sustainable Perseverance</td><td>Perseverance itself is a disambiguation page</td></tr><tr data-type="principles"><td>Proportioned confidence</td><td>Principle</td><td><a href="https://grokipedia.com/page/Overconfidence_effect" data-gp="Overconfidence effect" target="_blank" rel="noopener noreferrer">Overconfidence effect</a></td><td>3 – Self-Confidence Loop (B)</td><td>Related article. The bias this step guards against</td></tr><tr data-type="methods"><td>Updating confidence on new evidence</td><td>Method</td><td><a href="https://grokipedia.com/page/Belief_revision" data-gp="Belief revision" target="_blank" rel="noopener noreferrer">Belief revision</a></td><td>3 – Self-Confidence Loop (C)</td><td>Related article</td></tr><tr data-type="methods"><td>Progressively more challenging tasks</td><td>Method</td><td><a href="https://grokipedia.com/page/Progressive_overload" data-gp="Progressive overload" target="_blank" rel="noopener noreferrer">Progressive overload</a></td><td>3 – Self-Confidence Loop (D)</td><td>Related article. Gradual increase in demand</td></tr><tr data-type="methods"><td>Simulation Heuristics</td><td>Method</td><td><a href="https://grokipedia.com/page/simulation_heuristic" data-gp="Simulation heuristic" target="_blank" rel="noopener noreferrer">Simulation heuristic</a></td><td>4 – Simulation Heuristics</td><td>Direct match</td></tr><tr data-type="methods"><td>&quot;Even if&quot; simulations</td><td>Method</td><td><a href="https://grokipedia.com/page/Counterfactual_thinking" data-gp="Counterfactual thinking" target="_blank" rel="noopener noreferrer">Counterfactual thinking</a></td><td>4 – Simulation Heuristics</td><td>Related article</td></tr><tr data-type="concepts"><td>False presuppositions</td><td>Concept</td><td><a href="https://grokipedia.com/page/Presupposition" data-gp="Presupposition" target="_blank" rel="noopener noreferrer">Presupposition</a></td><td>4 – Simulation Heuristics</td><td>Direct match</td></tr><tr data-type="methods"><td>Strategic Focus</td><td>Method</td><td><a href="https://grokipedia.com/page/Prioritization" data-gp="Prioritization" target="_blank" rel="noopener noreferrer">Prioritization</a></td><td>4 – Strategic Focus</td><td>Related article</td></tr><tr data-type="theories"><td>Cognitive overload</td><td>Theory</td><td><a href="https://grokipedia.com/page/Cognitive_load" data-gp="Cognitive load" target="_blank" rel="noopener noreferrer">Cognitive load</a></td><td>4 – Strategic Focus</td><td>Direct match</td></tr><tr data-type="concepts"><td>Burnout</td><td>Concept</td><td><a href="https://grokipedia.com/page/Occupational_burnout" data-gp="Occupational burnout" target="_blank" rel="noopener noreferrer">Occupational burnout</a></td><td>4 – Strategic Focus</td><td>Direct match</td></tr><tr data-type="concepts"><td>Illusion of control</td><td>Concept</td><td><a href="https://grokipedia.com/page/Illusion_of_control" data-gp="Illusion of control" target="_blank" rel="noopener noreferrer">Illusion of control</a></td><td>4 – Strategic Focus</td><td>Direct match</td></tr><tr data-type="concepts"><td>Contingency</td><td>Concept</td><td><a href="https://grokipedia.com/page/Contingency_(philosophy)" data-gp="Contingency (philosophy)" target="_blank" rel="noopener noreferrer">Contingency (philosophy)</a></td><td>4 – Strategic Focus</td><td>Direct match</td></tr><tr data-type="concepts"><td>Inherent unpredictability</td><td>Concept</td><td><a href="https://grokipedia.com/page/Uncertainty" data-gp="Uncertainty" target="_blank" rel="noopener noreferrer">Uncertainty</a></td><td>4 – Strategic Focus</td><td>Related article</td></tr><tr data-type="principles"><td>Sunk costs</td><td>Principle</td><td><a href="https://grokipedia.com/page/Sunk_cost" data-gp="Sunk cost" target="_blank" rel="noopener noreferrer">Sunk cost</a></td><td>4 – Strategic Focus</td><td>Direct match</td></tr><tr data-type="models"><td>Rational decisions</td><td>Model</td><td><a href="https://grokipedia.com/page/Expected_utility_hypothesis" data-gp="Rational choice model" target="_blank" rel="noopener noreferrer">Rational choice model</a></td><td>4 – Strategic Focus</td><td>Related article</td></tr><tr data-type="coined"><td>Sustainable Perseverance</td><td>Coined term</td><td><a href="https://grokipedia.com/page/Persistence_(psychology)" data-gp="Persistence (psychology)" target="_blank" rel="noopener noreferrer">Persistence (psychology)</a></td><td>4 – Sustainable Perseverance</td><td>Related article</td></tr><tr data-type="concepts"><td>Self-compassion</td><td>Concept</td><td><a href="https://grokipedia.com/page/Self-compassion" data-gp="Self-compassion" target="_blank" rel="noopener noreferrer">Self-compassion</a></td><td>4 – Sustainable Perseverance</td><td>Direct match</td></tr><tr data-type="concepts"><td>Sense of purpose</td><td>Concept</td><td><a href="https://grokipedia.com/page/Meaning_(existential)" data-gp="Meaning (existential)" target="_blank" rel="noopener noreferrer">Meaning (existential)</a></td><td>4 – Sustainable Perseverance</td><td>Related article</td></tr><tr data-type="principles"><td>Purpose shapes goals and methods</td><td>Principle</td><td><a href="https://grokipedia.com/page/Start_with_Why" data-gp="Start with Why" target="_blank" rel="noopener noreferrer">Start with Why</a></td><td>4 – Sustainable Perseverance</td><td>Related article. Sinek&#x27;s &quot;why, how, what&quot; model</td></tr><tr data-type="principles"><td>Detachment from outcomes</td><td>Principle</td><td><a href="https://grokipedia.com/page/Nonattachment_(philosophy)" data-gp="Nonattachment (philosophy)" target="_blank" rel="noopener noreferrer">Nonattachment (philosophy)</a></td><td>4 – Sustainable Perseverance</td><td>Related article</td></tr><tr data-type="concepts"><td>Resilience</td><td>Concept</td><td><a href="https://grokipedia.com/page/Psychological_resilience" data-gp="Psychological resilience" target="_blank" rel="noopener noreferrer">Psychological resilience</a></td><td>4 – Sustainable Perseverance</td><td>Direct match</td></tr><tr data-type="methods"><td>Gradual, controlled exposure</td><td>Method</td><td><a href="https://grokipedia.com/page/Stress_exposure_training" data-gp="Stress exposure training" target="_blank" rel="noopener noreferrer">Stress exposure training</a></td><td>4 – Sustainable Perseverance</td><td>Related article. Includes stress inoculation</td></tr><tr data-type="concepts"><td>Coping skills</td><td>Concept</td><td><a href="https://grokipedia.com/page/Coping" data-gp="Coping" target="_blank" rel="noopener noreferrer">Coping</a></td><td>4 – Sustainable Perseverance</td><td>Direct match</td></tr><tr data-type="methods"><td>Committed Action</td><td>Method</td><td><a href="https://grokipedia.com/page/Acceptance_and_commitment_therapy" data-gp="Acceptance and commitment therapy" target="_blank" rel="noopener noreferrer">Acceptance and commitment therapy</a></td><td>4 – Committed Action</td><td>Related article. Committed action is one of ACT&#x27;s six core processes</td></tr><tr data-type="concepts"><td>Meaningful life</td><td>Concept</td><td><a href="https://grokipedia.com/page/Meaningful_life" data-gp="Meaningful life" target="_blank" rel="noopener noreferrer">Meaningful life</a></td><td>4 – Committed Action</td><td>Direct match</td></tr><tr data-type="methods"><td>Creative hopelessness</td><td>Method</td><td><a href="https://grokipedia.com/page/Acceptance_and_commitment_therapy" data-gp="Acceptance and commitment therapy" target="_blank" rel="noopener noreferrer">Acceptance and commitment therapy</a></td><td>4 – Committed Action</td><td>Related article. An ACT technique with no article of its own</td></tr><tr data-type="concepts"><td>Acceptance</td><td>Concept</td><td><a href="https://grokipedia.com/page/Acceptance" data-gp="Acceptance" target="_blank" rel="noopener noreferrer">Acceptance</a></td><td>4 – Committed Action</td><td>Direct match</td></tr></tbody></table></div>
+<footer><a href="https://home.auroraash12.chatgpt.site/">Back to Internal Links</a></footer>
+</main>
+<script>
+const panels=[...document.querySelectorAll('.panel')],allBtn=document.getElementById('all');
+function setP(p,open){p.classList.toggle('closed',!open);p.querySelector('.head').setAttribute('aria-expanded',String(open))}
+function sync(){allBtn.textContent=panels.every(p=>p.classList.contains('closed'))?'Expand all':'Collapse all'}
+function toggle(p){setP(p,p.classList.contains('closed'));sync()}
+panels.forEach(p=>{
+  const head=p.querySelector('.head');
+  head.addEventListener('click',e=>{if(e.target.closest('a'))return;toggle(p)});
+  head.addEventListener('keydown',e=>{
+    if(e.target.closest('a'))return;
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(p)}
+  });
+});
+allBtn.addEventListener('click',()=>{const open=allBtn.textContent==='Expand all';panels.forEach(p=>setP(p,open));sync()});
+document.getElementById('theme').addEventListener('click',()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('topics-theme',n)}catch(e){}});
+</script>
+<script src="../morph.js"></script>
+<script>
+/* Framework-limited search of this page's linked Grokipedia articles. Words are read from the framework at load. */
+(function(){
+  "use strict";
+  var input=document.getElementById("cvfw-q");
+  if(!input||typeof Morph==="undefined")return;
+  var list=document.getElementById("cvfw-res"),status=document.getElementById("cvfw-status"),more=document.getElementById("cvfw-more");
+  var conList=document.getElementById("cvfw-con"),conH=document.getElementById("cvfw-con-h"),conMore=document.getElementById("cvfw-con-more"),resH=document.getElementById("cvfw-res-h"),chips=document.getElementById("cvfw-chips");
+  function frameworkText(){
+    var root=document.querySelector("main.wrap");
+    if(!root)return "";
+    var clone=root.cloneNode(true);
+    var widget=clone.querySelector("#cvfw-search");
+    if(widget)widget.remove();
+    var heading=clone.querySelector("#term-mapping");
+    if(heading)heading.remove();
+    var table=clone.querySelector(".table-scroll");
+    if(table)table.remove();
+    return clone.textContent||"";
+  }
+  var FW_TEXT=frameworkText();
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  /* Stopwords never match or highlight on their own; they only count inside a whole-phrase match */
+  var STOP={};("a an the and or nor but so yet of in on at to for by with from as into onto over under about above below between among through during before after against without within upon via than that this these those it its is are was were be been being am do does did has have had not no i me my we us our you your he him his she her they them their what which who whom whose if then there here when where why how all any each also very just can could will would shall should may might must").split(" ").forEach(function(w){STOP[w]=1;});
+  var PARTS=null;
+  function terms(q){var seen={},out=[];PARTS=Morph.phraseParts(q,function(w){return !!STOP[w];});q.toLowerCase().trim().split(/\s+/).forEach(function(w){if(w&&!STOP[w]&&!seen[w]){seen[w]=1;out.push(w);}});return out;}
+  function onlyStop(q){return q.trim()!==""&&!terms(q).length;}
+  function qmaps(ws){return Morph.mapsFor(ws);}
+  var FW_IX=Morph.analyze(FW_TEXT),FW_BAG=Morph.keyBag(FW_IX);
+  function litRe(w,end){return new RegExp("(?<![\\p{L}\\p{N}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(end?"(?![\\p{L}\\p{N}])":""),"iu");}
+  function keysHit(tokens,w){var ks=Morph.keys(w),set={},i,j,tk;for(i=0;i<ks.length;i++)set[ks[i]]=1;for(i=0;i<tokens.length;i++){tk=tokens[i].keys;for(j=0;j<tk.length;j++)if(set[tk[j]])return true;}return false;}
+  /* Leading word-boundary match, so "self-worth" hits "Self-Worth". Cognate keys still count. */
+  function inFramework(w){if(litRe(w,false).test(FW_TEXT))return true;return keysHit(FW_IX,w);}
+  function fwHit(t,ws){var i;for(i=0;i<ws.length;i++){if(litRe(ws[i],true).test(t))return true;if(keysHit(Morph.analyze(t),ws[i]))return true;}return false;}
+  function fwCount(t,ws,maps){var n=Morph.hitCount(t,maps),lit=0,i,m;for(i=0;i<ws.length;i++){m=t.match(new RegExp(litRe(ws[i],true).source,"giu"));if(m)lit+=m.length;}return Math.max(n,lit);}
+  function fwMark(t,ws,maps){var ranges=[],i,re,m,j;for(i=0;i<ws.length;i++){re=new RegExp(litRe(ws[i],true).source,"giu");while((m=re.exec(t))){ranges.push([m.index,m.index+m[0].length]);if(m.index===re.lastIndex)re.lastIndex++;}}Morph.analyze(t).forEach(function(tok){for(j=0;j<maps.length;j++)if(Morph.tokenHit(tok,maps[j])){ranges.push([tok.start,tok.end]);break;}});ranges.sort(function(a,b){return a[0]-b[0];});var out="",last=0;for(i=0;i<ranges.length;i++){if(ranges[i][0]<last)continue;out+=esc(t.slice(last,ranges[i][0]))+'<mark class="fw-hit">'+esc(t.slice(ranges[i][0],ranges[i][1]))+"</mark>";last=ranges[i][1];}return out+esc(t.slice(last));}
+  function missingWords(ws){return ws.filter(function(w){return !inFramework(w);});}
+  function missingMessage(missing){
+    var quoted=missing.map(function(w){return "“"+w+"”";});
+    var list=quoted.length===1?quoted[0]:quoted.slice(0,-1).join(", ")+" and "+quoted[quoted.length-1];
+    return "No results — "+list+" "+(missing.length===1?"doesn't":"don't")+" appear in Complete Virtue.";
+  }
+  function byTitle(x,y){return x.a.title.localeCompare(y.a.title);}
+  function search(arts,q){
+    var ws=terms(q),res=[],maps=qmaps(ws);
+    if(!ws.length)return arts.map(function(a){return{a:a,inTitle:false,score:0};}).sort(byTitle);
+    arts.forEach(function(a){
+      var ix=Morph.prepareArticle(a),ok=true,tHits=0,hits=0,ph=Morph.hasPhrase(ix.all,PARTS)>=0,i,hay;
+      for(i=0;i<maps.length;i++){
+        hay=a.title+"\n"+a.summary+"\n"+a.text;
+        if(!Morph.anyHit(ix.all,maps[i])&&!litRe(ws[i],false).test(hay)){ok=false;if(!ph)break;continue;}
+        if(Morph.anyHit(ix.title,maps[i])||litRe(ws[i],false).test(a.title))tHits++;
+        hits+=Morph.countHits(ix.summary,maps[i])*3+Morph.countHits(ix.text,maps[i]);
+        if(!Morph.anyHit(ix.summary,maps[i])){var sm=(a.summary||"").match(new RegExp(litRe(ws[i],true).source,"giu"));if(sm)hits+=sm.length*3;}
+        if(!Morph.anyHit(ix.text,maps[i])){var tm=(a.text||"").match(new RegExp(litRe(ws[i],true).source,"giu"));if(tm)hits+=tm.length;}
+      }
+      if(ok||ph)res.push({a:a,inTitle:tHits>0,score:(ph?1e9:0)+tHits*100000+hits});
+    });
+    return res.sort(function(x,y){return y.score-x.score||byTitle(x,y);});
+  }
+  function snippet(a,ws,len){
+    len=len||240;
+    if(!ws.length)return esc(a.summary.length>len?a.summary.slice(0,len).replace(/\s+\S*$/,"")+"…":a.summary);
+    var ix=Morph.prepareArticle(a),maps=qmaps(ws),src=null,pos=-1;
+    function locate(tokens){
+      var at=Morph.hasPhrase(tokens,PARTS);
+      if(at>=0)return tokens[at].start;
+      var i,j;
+      for(i=0;i<tokens.length;i++)for(j=0;j<maps.length;j++)if(Morph.tokenHit(tokens[i],maps[j]))return tokens[i].start;
+      return -1;
+    }
+    pos=locate(ix.summary);
+    if(pos>=0)src=a.summary;
+    if(pos<0){pos=locate(ix.text);if(pos>=0)src=a.text;}
+    if(!src){src=a.summary||"";pos=0;}
+    var st=Math.max(0,pos-80),en=Math.min(src.length,st+len);
+    if(st>0)st=src.indexOf(" ",st)+1||st;
+    if(en<src.length){var sp=src.lastIndexOf(" ",en);if(sp>pos)en=sp;}
+    var piece=src.slice(st,en).replace(/\n+/g," ");
+    return (st>0?"…":"")+Morph.mark(piece,maps,PARTS,esc)+(en<src.length?"…":"");
+  }
+
+  var fwBox=document.createElement("div");fwBox.className="cvfw-fw";fwBox.id="cvfw-fw";fwBox.hidden=true;fwBox.setAttribute("aria-live","polite");
+  conH.parentNode.insertBefore(fwBox,conH);
+  var fwOnly=document.createElement("div");fwOnly.className="fw-only";fwOnly.id="fw-only";fwOnly.hidden=true;
+  conH.parentNode.insertBefore(fwOnly,conH);
+  function fwClear(){
+    panels.forEach(function(p){p.classList.remove("fw-hide");});
+    fwOnly.hidden=true;fwOnly.innerHTML="";
+    fwBox.hidden=true;fwBox.innerHTML="";
+  }
+  function fwSentences(el){
+    var out=[],c=el.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll(".step"),function(x){x.remove();});
+    c.textContent.replace(/\s+/g," ").trim().split(/(?<![A-Z][.!?])(?<=[.!?])\s+/).forEach(function(t){if(t)out.push(t);});
+    return out;
+  }
+  function fwSentenceList(){
+    var out=[];
+    panels.forEach(function(p){
+      var h2=p.querySelector(".head h2");if(h2)out.push({t:h2.textContent.trim(),h:2});
+      Array.prototype.forEach.call(p.querySelectorAll(".content .card"),function(card){
+        Array.prototype.forEach.call(card.querySelectorAll("h3, h4"),function(h){out.push({t:h.textContent.trim(),h:3});});
+        Array.prototype.forEach.call(card.querySelectorAll("li, p"),function(el){fwSentences(el).forEach(function(t){out.push({t:t,h:0});});});
+      });
+    });
+    return out;
+  }
+  function fwApply(ws){
+    fwClear();
+    if(!ws.length||!panels.length)return;
+    var maps=qmaps(ws),hits=0,lines=[],nh=0,msg="",hL=[],sL=[];
+    function hitText(t){return fwHit(t,ws);}
+    function matchingBullets(already){
+      var seen={},extra=[],n=0;
+      already.forEach(function(x){if(!x.h)seen[x.t]=1;});
+      panels.forEach(function(p){
+        Array.prototype.forEach.call(p.querySelectorAll(".content .card li, .content .card p"),function(el){
+          fwSentences(el).forEach(function(t){
+            if(seen[t]||!hitText(t))return;
+            seen[t]=1;n+=fwCount(t,ws,maps);extra.push({t:t,h:0});
+          });
+        });
+      });
+      return {extra:extra,hits:n};
+    }
+    function withBullets(base){
+      var b=matchingBullets(base);
+      if(!b.extra.length)return "";
+      base.push.apply(base,b.extra);
+      return ' and '+b.hits+' match'+(b.hits===1?'':'es')+' in '+b.extra.length+' sentence'+(b.extra.length===1?'':'s');
+    }
+    panels.forEach(function(p){var h2=p.querySelector(".head h2"),t=h2?h2.textContent.trim():"";if(hitText(t)){hL.push({t:t,h:2});Array.prototype.forEach.call(p.querySelectorAll(".content .card h3"),function(x){hL.push({t:x.textContent.trim(),h:3});});}else Array.prototype.forEach.call(p.querySelectorAll(".content .card"),function(c){var h3=c.querySelector("h3");if(!h3)return;if(!hitText(h3.textContent.trim()))return;var f="";Array.prototype.forEach.call(c.querySelectorAll("li, p"),function(el){if(f)return;var s=fwSentences(el);if(s.length)f=s[0];});if(f)sL.push({t:h3.textContent.trim(),h:3},{t:f,h:0});});});
+    if(hL.length){lines=hL;lines.forEach(function(x){hits+=fwCount(x.t,ws,maps);});msg='In the framework: '+hits+' match'+(hits===1?'':'es')+' in '+lines.length+' heading'+(lines.length===1?'':'s')+withBullets(lines);}else if(sL.length){lines=sL;var nm=0;sL.forEach(function(x){if(x.h===3)nm++;});msg='In the framework: '+nm+' subheader match'+(nm===1?'':'es')+': subheader and first sentence shown'+withBullets(lines);}else{fwSentenceList().forEach(function(x){if(hitText(x.t)){hits+=fwCount(x.t,ws,maps);lines.push(x);if(x.h)nh++;}});var ns=lines.length-nh;msg='In the framework: '+hits+' match'+(hits===1?'':'es')+' in '+ns+' sentence'+(ns===1?'':'s')+(nh?' and '+nh+' heading'+(nh===1?'':'s'):'');}
+    fwBox.hidden=false;
+    fwBox.innerHTML='<p class="cvfw-sub" style="margin:0">'+msg+'</p>';
+    panels.forEach(function(p){p.classList.add("fw-hide");});
+    fwOnly.hidden=false;
+    function mk(t){return fwMark(t,ws,maps);}
+    fwOnly.innerHTML=lines.length?lines.map(function(x){return x.h?'<p class="fw-h'+x.h+'">'+mk(x.t)+'</p>':'<p class="fw-s">'+mk(x.t)+'</p>';}).join(""):'<p>No sentence in the framework contains those words.</p>';
+  }
+  /* Standards are stored as axioms. Theories/Models covers theories and frameworks. */
+  var CATS=[["coined_terms","Coined term"],["concepts","Concept"],["axioms","Standard"],["principles","Principle"],["methods","Method"],["theories","Theory"],["frameworks","Model"]];
+  var CATN={};CATS.forEach(function(c){CATN[c[0]]=c[1];});
+  var CHIP_LABEL={all:"Named ideas",coined_terms:"Coined terms",concepts:"Concepts",axioms:"Standards",principles:"Principles",methods:"Methods",theories_models:"Theories/Models"};
+  function inCat(key){
+    if(cat==="all")return true;
+    if(cat==="theories_models")return key==="theories"||key==="frameworks";
+    return cat===key;
+  }
+  function hl(s,ws){
+    if(!ws.length)return esc(s);
+    return Morph.mark(s,qmaps(ws),PARTS,esc);
+  }
+  function searchConcepts(con,q,catNow){
+    var ws=terms(q),groups=[],n=0,maps=qmaps(ws);
+    Morph.prepareConcepts(con,CATS.map(function(c){return c[0];}));
+    con.forEach(function(a){
+      var items=[],aScore=0;
+      CATS.forEach(function(c){
+        if(!inCat(c[0]))return;
+        (a[c[0]]||[]).forEach(function(it){
+          var ok=true,sc=0,ph=0,i;
+          if(PARTS){if(Morph.hasPhrase(it._ix.name,PARTS)>=0)ph=2000;else if(Morph.hasPhrase(it._ix.note,PARTS)>=0)ph=1000;}
+          for(i=0;i<maps.length;i++){
+            if(Morph.anyHit(it._ix.name,maps[i]))sc+=10;
+            else if(Morph.anyHit(it._ix.note,maps[i]))sc+=1;
+            else if(Morph.anyHit(a._titleIx,maps[i]))sc+=0.5;
+            else{ok=false;break;}
+          }
+          if(ph){ok=true;sc+=ph;}
+          if(ok){items.push({c:c[0],it:it,score:sc});if(sc>aScore)aScore=sc;}
+        });
+      });
+      if(items.length){items.sort(function(x,y){return y.score-x.score;});groups.push({a:a,items:items,score:aScore});n+=items.length;}
+    });
+    groups.sort(function(x,y){return ws.length?(y.score-x.score||x.a.title.localeCompare(y.a.title)):x.a.title.localeCompare(y.a.title);});
+    return {groups:groups,n:n};
+  }
+  var ARTS=null,CON=null,loading=null,ready=false,LIMIT=25,GLIMIT=8,showAll=false,showAllCon=false,cat="all",timer;
+  function load(){
+    if(!loading){status.textContent="Loading articles…";
+      loading=Promise.all([
+        fetch("./cvg-articles.json").then(function(r){if(!r.ok)throw 0;return r.json();}),
+        fetch("./cvg-concepts.json").then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;})
+      ]).then(function(d){ARTS=d[0];CON=d[1];Morph.prepareAll(ARTS,CON,CATS.map(function(c){return c[0];}),function(){ready=true;countChips();render();});})
+        .catch(function(){loading=null;status.textContent="Could not load the article index. Please try again.";});}
+    return loading;
+  }
+  function countChips(){
+    if(!CON)return;
+    Array.prototype.forEach.call(chips.querySelectorAll(".cvfw-chip"),function(b){
+      var k=b.getAttribute("data-cat"),n=0;
+      CON.forEach(function(a){CATS.forEach(function(c){
+        if(k==="all"||k===c[0]||(k==="theories_models"&&(c[0]==="theories"||c[0]==="frameworks")))n+=(a[c[0]]||[]).length;
+      });});
+      if(!b.querySelector(".n"))b.insertAdjacentHTML("beforeend",'<span class="n">'+n+'</span>');
+    });
+  }
+  function clearResults(){
+    list.hidden=true;list.innerHTML="";more.hidden=true;resH.hidden=true;
+    conH.hidden=conList.hidden=conMore.hidden=true;conList.innerHTML="";
+    fwClear();
+  }
+  function renderConcepts(ws){
+    if(!CON){conH.hidden=conList.hidden=conMore.hidden=true;return null;}
+    var r=searchConcepts(CON,input.value,cat),g=showAllCon?r.groups:r.groups.slice(0,GLIMIT);
+    var label=CHIP_LABEL[cat]||"Named ideas";
+    conH.hidden=false;conList.hidden=false;
+    conH.textContent=label+" — "+r.n+" in "+r.groups.length+" article"+(r.groups.length===1?"":"s");
+    conList.innerHTML=g.length?g.map(function(x){
+      return '<li><a href="'+esc(x.a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.a.title)+'</a><ul class="cvfw-items">'+
+        x.items.map(function(i){return '<li><span class="cvfw-tag">'+CATN[i.c]+'</span><b>'+hl(i.it.name,ws)+'</b>'+(i.it.note?' — '+hl(i.it.note,ws):'')+'</li>';}).join("")+'</ul></li>';
+    }).join(""):'<li><p>No '+esc(label.toLowerCase())+' match those words.</p></li>';
+    conMore.hidden=!(r.groups.length>g.length);conMore.textContent="Show all "+r.groups.length+" articles";
+    return r;
+  }
+  function render(){
+    if(onlyStop(input.value)){clearResults();conList.hidden=false;conList.innerHTML='<li><p>No results.</p></li>';status.textContent="0 results";return;}
+    var ws=terms(input.value),missing=missingWords(ws);
+    if(missing.length){clearResults();status.textContent=missingMessage(missing);return;}
+    fwApply(ws);
+    if(!ready){status.textContent="Loading articles…";return;}
+    if(cat!=="all"){
+      list.hidden=true;list.innerHTML="";more.hidden=true;resH.hidden=true;
+      var rc=renderConcepts(ws);
+      var label=(CHIP_LABEL[cat]||"named ideas").toLowerCase();
+      status.textContent=rc?(ws.length?"Searching "+label+" only.":"Browsing "+label+". Type to narrow."):"Could not load the extracted ideas.";
+      return;
+    }
+    if(!ws.length){clearResults();status.textContent="";return;}
+    if(ws.length)renderConcepts(ws);else{conH.hidden=conList.hidden=conMore.hidden=true;}
+    var r=search(ARTS,input.value),shown=showAll?r:r.slice(0,LIMIT);
+    status.textContent=r.length+" of "+ARTS.length+" articles match"+(r.length>shown.length?" (showing "+shown.length+")":"");
+    list.hidden=false;resH.hidden=!ws.length;resH.textContent="Articles — "+r.length;
+    list.innerHTML=shown.length?shown.map(function(x){return '<li><a href="'+esc(x.a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.a.title)+'</a>'+(x.inTitle?'<span class="cvfw-tag">in title</span>':'')+'<p>'+snippet(x.a,ws)+'</p></li>';}).join(""):'<li><p>No linked article contains all of those words.</p></li>';
+    more.hidden=!(r.length>shown.length);more.textContent="Show all "+r.length+" results";
+  }
+  function setCat(k){
+    cat=k;showAllCon=false;
+    Array.prototype.forEach.call(chips.querySelectorAll(".cvfw-chip"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-cat")===k?"true":"false");});
+  }
+  function syncUrl(){
+    try{var u=new URL(location.href),v=input.value.trim();
+      if(v)u.searchParams.set("fwq",v);else u.searchParams.delete("fwq");
+      if(cat!=="all")u.searchParams.set("fwc",cat);else u.searchParams.delete("fwc");
+      if(v||cat!=="all")u.hash="cvfw-search";
+      history.replaceState(null,"",u);}catch(e){}
+  }
+  function schedule(){clearTimeout(timer);timer=setTimeout(function(){render();syncUrl();},120);}
+  input.addEventListener("input",function(){showAll=false;showAllCon=false;if(!missingWords(terms(input.value)).length)load();schedule();});
+  input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();return;}if(e.key==="Escape"){input.value="";showAll=false;showAllCon=false;render();syncUrl();}});
+  more.addEventListener("click",function(){showAll=true;render();});
+  conMore.addEventListener("click",function(){showAllCon=true;render();});
+  chips.addEventListener("click",function(e){
+    var b=e.target.closest(".cvfw-chip");if(!b)return;
+    setCat(b.getAttribute("data-cat"));
+    if(missingWords(terms(input.value)).length){render();syncUrl();return;}
+    load().then(function(){render();syncUrl();});
+    if(ARTS){render();syncUrl();}
+  });
+  var q0=null,c0=null;try{var sp=new URLSearchParams(location.search);q0=sp.get("fwq");c0=sp.get("fwc");}catch(e){}
+  if(c0&&CHIP_LABEL[c0]&&c0!=="all")setCat(c0);
+  if(q0)input.value=q0;
+  if((q0&&!missingWords(terms(q0)).length)||(c0&&CHIP_LABEL[c0]&&c0!=="all"&&!missingWords(terms(q0||"")).length))load();
+  else if(q0)render();
+})();
+</script>
+</body>
+</html>
