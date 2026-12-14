@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img">
+  <title>Lived experience, four questions</title>
+  <desc>Lived experience informs Integrity of Belief and Conduct, Emotional Regulation, Self-Concept, and Sustainable Action.</desc>
+  <rect width="1280" height="720" fill="#f8f6ef"/>
+  <g font-family="Arial, Arimo, sans-serif" fill="#172c27">
+    <text x="65" y="49" fill="#4a635c" font-weight="700" font-size="17">FRAMEWORK OVERVIEW</text>
+    <text x="65" y="109" font-weight="700" font-size="43">Lived experience, four questions</text>
+    <text x="67" y="154" fill="#4a635c" font-size="23">What we observe in daily life informs each section.</text>
+    <rect x="66" y="190" width="414" height="150" fill="#deede6"/>
+    <rect x="800" y="190" width="414" height="150" fill="#f4e2da"/>
+    <rect x="66" y="438" width="414" height="150" fill="#eae5f6"/>
+    <rect x="800" y="438" width="414" height="150" fill="#f3e9c8"/>
+    <path d="M66 190h5v150h-5z M482 265l11-5v10z" fill="#226358"/>
+    <path d="M800 190h5v150h-5z M798 265l-11-5v10z" fill="#9a4636"/>
+    <path d="M66 438h5v150h-5z M482 512l11-5v10z" fill="#5c4a91"/>
+    <path d="M800 438h5v150h-5z M798 512l-11-5v10z" fill="#836018"/>
+    <g fill="none" stroke-width="2.5">
+      <path d="M531 363h-27v-98h-13" stroke="#226358"/>
+      <path d="M749 363h26v-98h14" stroke="#9a4636"/>
+      <path d="M531 402h-27v110h-13" stroke="#5c4a91"/>
+      <path d="M749 402h26v110h14" stroke="#836018"/>
+    </g>
+    <g font-size="25" font-weight="700">
+      <text x="87" y="229" fill="#226358">Integrity of Belief and Conduct</text>
+      <text x="821" y="230" fill="#9a4636">Emotional Regulation</text>
+      <text x="87" y="478" fill="#5c4a91">Self-Concept</text>
+      <text x="821" y="478" fill="#836018">Sustainable Action</text>
+    </g>
+    <g font-size="20.5">
+      <text x="87" y="271">What should I believe, and how should I<tspan x="87" dy="24">behave?</tspan></text>
+      <text x="821" y="271">How do I respond to my internal<tspan x="821" dy="24">experience?</tspan></text>
+      <text x="87" y="519">How should I understand and evaluate<tspan x="87" dy="24">myself?</tspan></text>
+      <text x="821" y="519">How do I translate values into sustained<tspan x="821" dy="24">behavior?</tspan></text>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="87" y="323" fill="#226358">Epistemic and ethical calibration</text>
+      <text x="821" y="323" fill="#9a4636">Psychological and physiological regulation</text>
+      <text x="87" y="571" fill="#5c4a91">Identity and capability calibration</text>
+      <text x="821" y="571" fill="#836018">Strategic and behavioral regulation</text>
+      <g fill="#4a635c">
+        <text x="412" y="362">Input</text><text x="785" y="362">Input</text>
+        <text x="412" y="427">Input</text><text x="785" y="427">Input</text>
+      </g>
+    </g>
+    <rect x="530" y="339" width="220" height="86" fill="#172c27"/>
+    <text x="640" y="393" text-anchor="middle" font-size="24" font-weight="700" fill="#fffefa">Lived experience</text>
+  </g>
+</svg>
