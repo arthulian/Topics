@@ -1,0 +1,95 @@
+/* Complete Virtue diagram layer. The original reading and search remain intact. */
+.cvv-overview{--cvv-link:#276354;--cvv-tint:#e8f1eb;--cvv-stage:#173b33;border:1px solid var(--border);border-top:4px solid var(--cvv-link);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);padding:clamp(16px,3vw,28px);margin:0 0 22px}
+[data-theme=dark] .cvv-overview{--cvv-link:#9bd6c5;--cvv-tint:#21362f;--cvv-stage:#244e43}
+main:has(.panel.fw-hide) .cvv-overview{display:none}
+.cvv-overview header>p,.cvv-fold-body>p{margin:.4rem 0 1rem;color:var(--muted)}
+.cvv-eyebrow{font-size:.875rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--cvv-link)}
+.cvv-overview h2{font:650 clamp(1.5rem,3.6vw,2.15rem)/1.15 var(--serif);margin:.25rem 0 0}
+.cvv-map{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,22fr) minmax(0,36fr);grid-template-rows:minmax(164px,auto) minmax(164px,auto);gap:52px 3%;align-items:stretch;margin:1.2rem 0 1.6rem}
+.cvv-wires{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;color:var(--cvv-link)}
+.cvv-wires>path{fill:none;stroke:var(--cvv-link);stroke-width:2}
+.cvv-hub{grid-area:1/2/3/3;align-self:center;justify-self:stretch;margin:0 .4rem;text-align:center;background:var(--cvv-stage);color:white;font-weight:650;padding:.9rem .45rem;border-radius:8px;line-height:1.3}
+.cvv-domain{--dc:#286357;--df:#e5f1eb;min-width:0;background:var(--df);border-inline-start:4px solid var(--dc);border-radius:5px;padding:.7rem .8rem;line-height:1.4}
+.cvv-domain-1{grid-area:1/1}.cvv-domain-2{grid-area:1/3;--dc:#934330;--df:#f6e9e2}.cvv-domain-3{grid-area:2/1;--dc:#5b478d;--df:#efe9fa}.cvv-domain-4{grid-area:2/3;--dc:#745714;--df:#f7eed6}
+[data-theme=dark] .cvv-domain-1{--dc:#a7dfcb;--df:#253934}
+[data-theme=dark] .cvv-domain-2{--dc:#ffc4b1;--df:#402c27}
+[data-theme=dark] .cvv-domain-3{--dc:#d9caff;--df:#352e47}
+[data-theme=dark] .cvv-domain-4{--dc:#f4d98f;--df:#3e3420}
+.cvv-domain h3,.cvv-foundations h3{font-size:1rem;line-height:1.35;margin:.1rem 0 .35rem;color:var(--dc,var(--cvv-link))}
+.cvv-domain-type,.cvv-question,.cvv-wire-label{display:block}
+.cvv-wire-label{font-size:.875rem;color:var(--dc);font-weight:600}
+.cvv-wire-label span{display:none}
+/* On the full diagram, label each branch on the side facing the hub. */
+@media(min-width:701px){
+ .cvv-overview .cvv-map .cvv-wire-label{position:absolute;z-index:1;white-space:nowrap;transform:translateY(-50%)}
+ .cvv-overview .cvv-domain-1 .cvv-wire-label,.cvv-overview .cvv-domain-3 .cvv-wire-label{left:calc(39.3% + .5rem)}
+ .cvv-overview .cvv-domain-2 .cvv-wire-label,.cvv-overview .cvv-domain-4 .cvv-wire-label{right:calc(39.3% + .5rem)}
+ .cvv-overview .cvv-domain-1 .cvv-wire-label,.cvv-overview .cvv-domain-2 .cvv-wire-label{top:32.9%}
+ .cvv-overview .cvv-domain-3 .cvv-wire-label,.cvv-overview .cvv-domain-4 .cvv-wire-label{top:72.4%}
+}
+.cvv-domain-type{font-size:.875rem;color:var(--dc);margin-top:.4rem}
+.cvv-fold{border-top:1px solid var(--border);margin:0}
+.cvv-fold>summary{cursor:pointer;padding:.85rem .15rem;font-weight:650;line-height:1.4}
+.cvv-fold>summary::marker{color:var(--cvv-link,var(--accent))}
+.cvv-fold-body{padding:0 0 1rem}
+.cvv-matrix{box-shadow:none;table-layout:fixed}
+.cvv-matrix th,.cvv-matrix td{padding:.6rem .72rem;line-height:1.45}
+.cvv-matrix thead th{font-size:.875rem;letter-spacing:0;text-transform:none}
+.cvv-matrix thead th:first-child,.cvv-matrix tbody th{width:23%}
+.cvv-matrix tbody th{color:var(--cvv-link)}
+.cvv-matrix tbody tr:nth-child(odd){background:var(--cvv-tint)}
+.cvv-app-label{display:none}
+.cvv-cycle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;gap:.5rem 2.6rem;position:relative;isolation:isolate}
+.cvv-cycle-center{grid-area:2/2;text-align:center;background:var(--cvv-stage);color:#fff;padding:.65rem .4rem;border-radius:6px}
+.cvv-cycle-center strong,.cvv-cycle-center span{display:block}
+.cvv-cycle-steps{display:contents;list-style:none;margin:0;padding:0}
+.cvv-cycle-steps li{background:var(--cvv-tint);position:relative;border-radius:6px;padding:.6rem;text-align:center;line-height:1.35}
+.cvv-cycle-steps li strong,.cvv-cycle-steps li span{display:block}
+.cvv-cycle-steps li span,.cvv-cycle-center span{font-size:.9rem}
+.cvv-cycle-steps li::after{position:absolute;color:var(--cvv-link);font-size:1.25rem;font-weight:650;line-height:1;z-index:1}
+.cvv-cycle-steps li:nth-child(1){grid-area:1/1}.cvv-cycle-steps li:nth-child(2){grid-area:1/2}.cvv-cycle-steps li:nth-child(3){grid-area:1/3}
+.cvv-cycle-steps li:nth-child(4){grid-area:3/3}.cvv-cycle-steps li:nth-child(5){grid-area:3/2}.cvv-cycle-steps li:nth-child(6){grid-area:3/1}
+.cvv-cycle-steps li:nth-child(-n+2)::after{content:"→";left:calc(100% + .7rem);top:calc(50% - .6rem)}
+.cvv-cycle-steps li:nth-child(3)::after{content:"↓";left:calc(50% - .45rem);bottom:-3rem}
+.cvv-cycle-steps li:nth-child(4)::after,.cvv-cycle-steps li:nth-child(5)::after{content:"←";right:calc(100% + .7rem);top:calc(50% - .6rem)}
+.cvv-cycle-steps li:nth-child(6)::after{content:"↑";left:calc(50% - .45rem);top:-3rem}
+.cvv-return{margin:.2rem 0 0;grid-column:1/-1;text-align:left;font-size:.875rem;color:var(--cvv-link)}
+.cvv-thesis{padding:.8rem;background:var(--cvv-tint);border-left:4px solid var(--cvv-link);font-weight:600}
+.cvv-foundations{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.cvv-foundations>div{border:1px solid var(--border);border-radius:6px;padding:.7rem .85rem}
+.cvv-foundations ul{margin:0;padding-left:1.25rem}
+.cvv-chapter{grid-column:1/-1;min-width:0}
+.cvv-chapter-question{font-weight:600;margin:.15rem 0 .7rem}
+.cvv-mini{font-size:.875rem;line-height:1.35;color:var(--text);margin:.65rem 0 .9rem;padding:.58rem .5rem;background:var(--surface);border-radius:6px;border:1px solid var(--border)}
+.cvv-route,.cvv-pairs>div{display:flex;flex-wrap:wrap;align-items:center;gap:.28rem .32rem}
+.cvv-node,.cvv-choice{background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:.3rem .42rem;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+.cvv-arrow,.cvv-flow-label,.cvv-sink{color:var(--muted);font-weight:650}
+.cvv-pairs>div+div,.cvv-flow-label:not(:first-child){margin-top:.42rem}
+.cvv-flow-label{margin-bottom:.28rem}
+.cvv-branch{display:grid;gap:.35rem}
+.cvv-origin{font-weight:650}
+.cvv-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.4rem,100%),1fr));gap:.36rem}
+.cvv-choice{display:flex;flex-direction:column;gap:.15rem}
+.cvv-choice>span:last-child{font-weight:500}
+.cvv-sink{margin-top:.25rem}
+.cvv-contrast{display:grid;gap:.25rem;margin-top:.55rem}
+@media(max-width:700px){
+ .cvv-map{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;gap:.55rem}
+ .cvv-wires{display:none}
+ .cvv-hub{grid-area:auto;grid-column:1/-1;margin:0;justify-self:stretch}
+ .cvv-domain{grid-area:auto;padding:.55rem .5rem}
+ .cvv-wire-label span{display:inline}
+}
+@media(max-width:600px){
+ .cvv-matrix thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cvv-matrix tbody th,.cvv-matrix tbody td{width:100%;padding:.5rem .65rem}
+ .cvv-matrix tbody td:first-of-type{border-bottom:0;padding-bottom:0}
+ .cvv-app-label{display:inline;font-weight:650}
+ .cvv-cycle{display:flex;flex-direction:column;gap:.75rem}
+ .cvv-cycle-steps{display:grid;gap:.75rem}
+ .cvv-cycle .cvv-cycle-steps li::after{content:"↓";left:calc(50% - .38rem);right:auto;top:auto;bottom:-.92rem}
+ .cvv-cycle .cvv-cycle-steps li:last-child::after{content:none}
+ .cvv-return{text-align:center}
+}
+@media(max-width:370px){.cvv-map,.cvv-foundations{grid-template-columns:1fr}}
+@media print{.cvv-overview{box-shadow:none}.cvv-mini,.cvv-map,.cvv-cycle{break-inside:avoid}}
