@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=fa1a0d2f-1586-4805-beda-076ec9154698
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topics &amp; Synonyms</title><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#5f6b76;--acc:#2b5d8a;--line:#e3e0d8;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e8e6e1;--mut:#9aa4ad;--acc:#7fb2e5;--line:#2c3036;--card:#1d2024}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:1.7rem;margin:.2em 0}h2{font-size:1.4rem;margin:2em 0 .4em;padding-top:.4em;border-top:3px solid var(--acc)}
+h3{font-size:1.15rem;margin:1.6em 0 .4em;color:var(--acc)}h4{font-size:1.05rem;margin:0 0 .3em}
+section,article{scroll-margin-top:12px}
+.lead,.note,.legend{color:var(--mut);font-size:.92rem}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+nav.toc ul{margin:.2em 0;padding-left:1.1em}nav.toc>ul{padding-left:.6em}nav.toc li{margin:.25em 0}
+a{color:var(--acc);text-decoration:none}
+.kw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.def{margin:.2em 0 .5em}
+.badge{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:6px;vertical-align:middle;background:#e6eef6;color:#2b5d8a}
+.b-phrase{background:#f3ece0;color:#8a5a12}.b-implied-concept{background:#e9f3e6;color:#2f6b2a}
+summary{cursor:pointer;color:var(--acc);font-size:.92rem;padding:4px 0}
+p.rel{margin:.3em 0 .6em;line-height:1.7}
+.w{font-weight:600}.d{color:var(--mut);font-size:.93rem}.src{font-size:.65rem;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.top{position:fixed;right:14px;bottom:14px;background:var(--acc);color:#fff;border-radius:999px;padding:8px 12px;font-size:.85rem;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.gl-search{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 10px;margin:0 0 8px}
+.gl-search label{display:block;font-size:.8rem;color:var(--mut);margin:0 0 4px}
+.gl-search input{width:100%;font:16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:44px}
+.gl-search input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.gl-msg{margin:.45em 0 0;color:#9a3412;font-size:.95rem}
+.gl-sug{list-style:none;margin:6px 0 0;padding:0;max-height:42vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.gl-sug button{display:block;width:100%;text-align:left;background:transparent;color:var(--fg);border:0;border-bottom:1px solid var(--line);padding:12px 14px;min-height:44px;font:16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.gl-sug li:last-child button{border-bottom:0}
+.gl-hit{border-radius:4px;box-shadow:0 0 0 3px #e6a817;background:#ffe08a;color:#1f2328}
+h4,.w{scroll-margin-top:96px}
+section,article{scroll-margin-top:88px}
+</style>
+<style id="topics-nav-style">
+#topics-nav{background:#1f2328;font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",Inter,sans-serif;position:relative;z-index:50;border:0;box-shadow:none;padding:0;box-sizing:border-box;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw)}
+#topics-nav .tn-in{max-width:1120px;margin:0 auto;padding:.45rem 1rem .7rem;display:flex;flex-direction:column;align-items:flex-start;gap:.3rem}
+#topics-nav .tn-head{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .9rem;width:100%}
+#topics-nav .tn-key{flex:1 0 100%;color:#8b949e;font-size:12px;font-weight:400;letter-spacing:.01em}
+#topics-nav .tn-home{color:#fff;font-weight:700;text-decoration:none;letter-spacing:.02em}
+#topics-nav .tn-cols{display:flex;flex-direction:column;align-items:stretch;width:min(100%,34rem);gap:0;border:0;font-size:17px}
+#topics-nav .tn-row{display:flex;align-items:stretch;min-height:44px}
+#topics-nav a.tn-l{display:flex;align-items:center;box-sizing:border-box;min-height:44px;color:#7cc4ff;text-decoration:underline;text-underline-offset:2px;padding:0 .4rem;border-radius:6px;white-space:nowrap}
+#topics-nav a.tn-l:hover{background:#30363d;color:#7cc4ff}#topics-nav a.tn-l:visited,#topics-nav a.tn-l:visited:hover{color:#7cc4ff}
+#topics-nav a.tn-l[aria-current=page],#topics-nav a.tn-l[aria-current=page]:visited,#topics-nav a.tn-l[aria-current=page]:hover{background:transparent;color:#7cc4ff}
+#topics-nav .tn-line{flex:1 1 3rem;align-self:center;height:2px;margin:0 .55rem;min-width:2rem;background:repeating-linear-gradient(90deg,#c9d1d9 0 4px,transparent 4px 8px)}
+#topics-nav a.tn-r{flex:0 0 9.5rem;min-height:44px}
+#topics-nav .tn-foot{display:flex;flex-wrap:nowrap;align-items:stretch;gap:.45rem;margin-top:.85rem;padding:0;border:0;box-shadow:none;width:min(100%,34rem);font-size:17px}
+#topics-nav .tn-dot{color:#6e7681;display:flex;align-items:center;padding:0 .15rem}
+#topics-nav .theme-btn{margin-left:auto}
+@media (max-width:600px){#topics-nav .tn-in{padding:.35rem .4rem .5rem}#topics-nav .tn-cols,#topics-nav .tn-foot{width:100%;font-size:18px}#topics-nav .tn-line{margin:0 .28rem;min-width:.85rem}#topics-nav a.tn-r{flex-basis:8.4rem}#topics-nav a.tn-l{padding:0 .22rem}#topics-nav .tn-foot{gap:.3rem}#topics-nav .tn-dot{padding:0}}
+@media (max-width:360px){#topics-nav .tn-in{padding:.3rem .3rem .45rem}#topics-nav .tn-cols,#topics-nav .tn-foot{font-size:17px}#topics-nav .tn-line{margin:0 .18rem;min-width:.65rem}#topics-nav a.tn-r{flex-basis:8rem}#topics-nav .tn-foot{gap:.2rem}}
+@media print{#topics-nav{display:none}}
+</style></head><body>
+<nav id="topics-nav" aria-label="Internal Links pages"><div class="tn-in"><div class="tn-head"><a class="tn-home" href="https://home.auroraash12.chatgpt.site/">Internal Links</a></div><div class="tn-cols"><div class="tn-row"><a class="tn-l" href="https://reading-list.auroraash12.chatgpt.site/">Wiki Topics</a><span class="tn-line" aria-hidden="true"></span><a class="tn-l tn-r" href="https://list.auroraash12.chatgpt.site/">Grokp Topics</a></div><div class="tn-row"><a class="tn-l" href="./" aria-current="page">Topics &amp; Synonyms</a></div><div class="tn-row" aria-hidden="true"></div><div class="tn-row"><a class="tn-l" href="https://complete-virtue.auroraash12.chatgpt.site/">CV Wikipedia</a><span class="tn-line" aria-hidden="true"></span><a class="tn-l tn-r" href="https://complete-virtue-grokipedia.auroraash12.chatgpt.site/">CV Grokipedia</a></div><div class="tn-row"><a class="tn-l" href="https://silver-kangaroo-249aaf.netlify.app/glossary/">CV Synonyms</a></div></div><div class="tn-foot"><a class="tn-l" href="https://ethics-outline.auroraash12.chatgpt.site/">Ethics Outline</a><span class="tn-dot" aria-hidden="true">·</span><a class="tn-l" href="https://gods-family.auroraash12.chatgpt.site/">God's Family</a><span class="tn-dot" aria-hidden="true">·</span><a class="tn-l" href="https://silver-kangaroo-249aaf.netlify.app/woeih/">WOEIH</a></div></div></nav>
+<main id="top">
+<form class="gl-search" id="gl-search" role="search" autocomplete="off">
+<label for="gl-q">Search keywords and related words</label>
+<input id="gl-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search a word" aria-autocomplete="list" aria-controls="gl-sug" aria-expanded="false">
+<p class="gl-msg" id="gl-msg" hidden>word not found</p>
+<ul class="gl-sug" id="gl-sug" role="listbox" hidden></ul>
+</form>
+<h1>Topics &amp; Synonyms</h1>
+<nav class="toc"><b>Contents</b><ul><li><a href="#s1">1. Moral Agency</a><ul><li><a href="#kw-accountability">Accountability</a></li><li><a href="#kw-bad-faith">Bad Faith</a></li><li><a href="#kw-heteronomy">Heteronomy</a></li></ul></li><li><a href="#s2">2. Value &amp; Economics</a><ul><li><a href="#kw-instrumental-and-intrinsic-value">Instrumental and Intrinsic Value</a></li><li><a href="#kw-axiology-value-theory">Axiology (Value Theory)</a></li></ul></li><li><a href="#s3">3. Divine Providence &amp; Purpose</a><ul><li><a href="#kw-teleology">Teleology</a></li><li><a href="#kw-secondary-causation">Secondary Causation</a></li><li><a href="#kw-molinism">Molinism</a></li></ul></li><li><a href="#s4">4. Truth, Beauty &amp; Being</a><ul><li><a href="#kw-coherence-theory-of-truth">Coherence Theory of Truth</a></li><li><a href="#kw-argument-from-beauty">Argument from Beauty</a></li><li><a href="#kw-transcendentals">Transcendentals</a></li><li><a href="#kw-law-of-excluded-middle">Law of Excluded Middle</a></li></ul></li><li><a href="#s5">5. Emotion &amp; Positive Adaptation</a><ul><li><a href="#kw-broaden-and-build">Broaden-and-Build</a></li><li><a href="#kw-eustress">Eustress</a></li><li><a href="#kw-resilience">Resilience</a></li></ul></li><li><a href="#s6">6. Body &amp; Stress Response</a><ul><li><a href="#kw-hormesis">Hormesis</a></li><li><a href="#kw-interoception">Interoception</a></li><li><a href="#kw-polyvagal-theory">Polyvagal Theory</a></li></ul></li><li><a href="#s8">8. Self-Regulation &amp; Persistence</a><ul><li><a href="#kw-grit">Grit</a></li><li><a href="#kw-self-control">Self-Control</a></li><li><a href="#kw-sunk-cost">Sunk Cost</a></li><li><a href="#kw-personal-boundaries">Personal Boundaries</a></li></ul></li><li><a href="#s9">9. Misc.</a><ul><li><a href="#kw-negative-liberty">Negative Liberty</a></li><li><a href="#kw-rule-of-law">Rule of Law</a></li><li><a href="#kw-counterdependency">Counterdependency</a></li><li><a href="#kw-codependency">Codependency</a></li><li><a href="#kw-counterfactual-thinking">Counterfactual Thinking</a></li></ul></li></ul></nav>
+<section id="s1"><h2>1. Moral Agency</h2><article class="kw" id="kw-accountability"><h4>Accountability</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">answerability</span>, <span class="w">responsibility</span>, <span class="w">blameworthiness</span>, <span class="w">liability</span>, <span class="w">obligation</span>, <span class="w">integrity</span>, <span class="w">fairness</span>, <span class="w">impartiality</span>, <span class="w">reckoning</span>, <span class="w">ethics</span>, <span class="w">account-giving</span></p></details></article>
+<article class="kw" id="kw-bad-faith"><h4>Bad Faith</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">jean-paul sartre</span>, <span class="w">being and nothingness</span>, <span class="w">self-deception</span>, <span class="w">authenticity</span>, <span class="w">mala fides</span>, <span class="w">duplicity</span>, <span class="w">imposture</span>, <span class="w">delusion</span>, <span class="w">conscience</span>, <span class="w">guilt</span>, <span class="w">mauvaise foi</span></p></details></article>
+<article class="kw" id="kw-heteronomy"><h4>Heteronomy</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">autonomy</span>, <span class="w">immanuel kant</span>, <span class="w">legislation</span>, <span class="w">jurisdiction</span>, <span class="w">edict</span>, <span class="w">ordinance</span>, <span class="w">regulation</span>, <span class="w">decalogue</span>, <span class="w">alienation</span>, <span class="w">alterity</span>, <span class="w">external governance</span></p></details></article></section>
+<section id="s2"><h2>2. Value &amp; Economics</h2><article class="kw" id="kw-instrumental-and-intrinsic-value"><h4>Instrumental and Intrinsic Value</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">max weber</span>, <span class="w">john dewey</span>, <span class="w">utilitarianism</span>, <span class="w">means-ends analysis</span>, <span class="w">is-ought problem</span>, <span class="w">moral philosophy</span>, <span class="w">worth</span>, <span class="w">merit</span>, <span class="w">priceless</span>, <span class="w">asset</span>, <span class="w">extrinsic value</span></p></details></article>
+<article class="kw" id="kw-axiology-value-theory"><h4>Axiology (Value Theory)</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">ethics</span>, <span class="w">aesthetics</span>, <span class="w">philosophy</span>, <span class="w">worth</span>, <span class="w">merit</span>, <span class="w">appraisal</span>, <span class="w">meaning</span>, <span class="w">emotive theory</span>, <span class="w">epistemology</span>, <span class="w">praxis</span>, <span class="w">theory of value</span></p></details></article>
+</section>
+<section id="s3"><h2>3. Divine Providence &amp; Purpose</h2><article class="kw" id="kw-teleology"><h4>Teleology</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">aristotle</span>, <span class="w">purpose</span>, <span class="w">intentionality</span>, <span class="w">design</span>, <span class="w">vitalism</span>, <span class="w">potentiality</span>, <span class="w">essentialism</span>, <span class="w">aim</span>, <span class="w">reductionism</span>, <span class="w">plato</span>, <span class="w">final causation</span></p></details></article>
+<article class="kw" id="kw-secondary-causation"><h4>Secondary Causation</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">aquinas</span>, <span class="w">augustine</span>, <span class="w">scholasticism</span>, <span class="w">occasionalism</span>, <span class="w">averroes</span>, <span class="w">al-ash&#x27;ari</span>, <span class="w">clockwork universe</span>, <span class="w">muʿtazila</span>, <span class="w">etiology</span>, <span class="w">primary</span>, <span class="w">created causes</span></p></details></article>
+<article class="kw" id="kw-molinism"><h4>Molinism</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">divine providence</span>, <span class="w">william lane craig</span>, <span class="w">predestination</span>, <span class="w">possible world</span>, <span class="w">jesuit</span>, <span class="w">arminianism</span>, <span class="w">catholic church</span>, <span class="w">theology</span>, <span class="w">god</span>, <span class="w">omnipotent</span>, <span class="w">middle knowledge</span></p></details></article></section>
+<section id="s4"><h2>4. Truth, Beauty &amp; Being</h2><article class="kw" id="kw-coherence-theory-of-truth"><h4>Coherence Theory of Truth</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">holism</span>, <span class="w">proposition</span>, <span class="w">realism</span>, <span class="w">pragmatism</span>, <span class="w">relativism</span>, <span class="w">formal system</span>, <span class="w">consistency</span>, <span class="w">epistemology</span>, <span class="w">contradict</span>, <span class="w">alethiology</span>, <span class="w">systemic coherence</span></p></details></article>
+<article class="kw" id="kw-argument-from-beauty"><h4>Argument from Beauty</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">richard swinburne</span>, <span class="w">plato</span>, <span class="w">plotinus</span>, <span class="w">existence of god</span>, <span class="w">aesthetics</span>, <span class="w">pulchritude</span>, <span class="w">symmetry</span>, <span class="w">elegant</span>, <span class="w">richard dawkins</span>, <span class="w">augustine of hippo</span>, <span class="w">aesthetic argument for God</span></p></details></article>
+<article class="kw" id="kw-transcendentals"><h4>Transcendentals</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">truth</span>, <span class="w">beauty</span>, <span class="w">goodness</span>, <span class="w">universal values</span>, <span class="w">intrinsic value</span>, <span class="w">objective value</span>, <span class="w">properties of being</span>, <span class="w">unity</span>, <span class="w">intelligibility</span>, <span class="w">moral good</span>, <span class="w">aesthetic value</span></p></details></article>
+<article class="kw" id="kw-law-of-excluded-middle"><h4>Law of Excluded Middle</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">principle of bivalence</span>, <span class="w">law of noncontradiction</span>, <span class="w">logical disjunction</span>, <span class="w">tautology</span>, <span class="w">intuitionism</span>, <span class="w">l. e. j. brouwer</span>, <span class="w">aristotle</span>, <span class="w">dialetheism</span>, <span class="w">liar paradox</span>, <span class="w">exclusive or</span>, <span class="w">tertium non datur</span></p></details></article></section>
+<section id="s5"><h2>5. Emotion &amp; Positive Adaptation</h2><article class="kw" id="kw-broaden-and-build"><h4>Broaden-and-Build</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">barbara fredrickson</span>, <span class="w">positive psychology</span>, <span class="w">joy</span>, <span class="w">interest</span>, <span class="w">creativity</span>, <span class="w">thriving</span>, <span class="w">well-being</span>, <span class="w">coping</span>, <span class="w">hedonic treadmill</span>, <span class="w">emotions</span>, <span class="w">resource building</span></p></details></article>
+<article class="kw" id="kw-eustress"><h4>Eustress</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">hans selye</span>, <span class="w">well-being</span>, <span class="w">motivation</span>, <span class="w">flow</span>, <span class="w">hope</span>, <span class="w">endorphin</span>, <span class="w">catecholamines</span>, <span class="w">relaxation</span>, <span class="w">self-efficacy</span>, <span class="w">tension</span>, <span class="w">positive stress</span></p></details></article>
+<article class="kw" id="kw-resilience"><h4>Resilience</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">elasticity</span>, <span class="w">rebound</span>, <span class="w">buoyancy</span>, <span class="w">adaptability</span>, <span class="w">toughness</span>, <span class="w">tenacity</span>, <span class="w">perseverance</span>, <span class="w">stamina</span>, <span class="w">vitality</span>, <span class="w">resourcefulness</span>, <span class="w">recoverability</span></p></details></article></section>
+<section id="s6"><h2>6. Body &amp; Stress Response</h2><article class="kw" id="kw-hormesis"><h4>Hormesis</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">toxicology</span>, <span class="w">dose response</span>, <span class="w">arndt-schulz rule</span>, <span class="w">edward calabrese</span>, <span class="w">mark mattson</span>, <span class="w">mithridatism</span>, <span class="w">antioxidant</span>, <span class="w">reactive oxygen species</span>, <span class="w">mitochondrial hormesis</span>, <span class="w">stimulation</span>, <span class="w">biphasic dose response</span></p></details></article>
+<article class="kw" id="kw-interoception"><h4>Interoception</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">proprioception</span>, <span class="w">nociception</span>, <span class="w">exteroception</span>, <span class="w">somatosensory system</span>, <span class="w">somesthesia</span>, <span class="w">sensitivity</span>, <span class="w">stimulus</span>, <span class="w">modality</span>, <span class="w">physiological</span>, <span class="w">thermoception</span>, <span class="w">internal bodily sensing</span></p></details></article>
+<article class="kw" id="kw-polyvagal-theory"><h4>Polyvagal Theory</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">stephen porges</span>, <span class="w">autonomic nervous system</span>, <span class="w">nucleus ambiguus</span>, <span class="w">respiratory sinus arrhythmia</span>, <span class="w">bradycardia</span>, <span class="w">fight-or-flight response</span>, <span class="w">emotion regulation</span>, <span class="w">homeostasis</span>, <span class="w">social neuroscience</span>, <span class="w">myelin</span>, <span class="w">neuroception</span></p></details></article></section>
+
+<section id="s8"><h2>8. Self-Regulation &amp; Persistence</h2><article class="kw" id="kw-grit"><h4>Grit</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">guts</span>, <span class="w">gumption</span>, <span class="w">moxie</span>, <span class="w">backbone</span>, <span class="w">fortitude</span>, <span class="w">toughness</span>, <span class="w">tenacity</span>, <span class="w">perseverance</span>, <span class="w">willpower</span>, <span class="w">determination</span>, <span class="w">steadfastness</span></p></details></article>
+<article class="kw" id="kw-self-control"><h4>Self-Control</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">self-discipline</span>, <span class="w">willpower</span>, <span class="w">self-denial</span>, <span class="w">self-restraint</span>, <span class="w">self-regulation</span>, <span class="w">self-mastery</span>, <span class="w">temperance</span>, <span class="w">forbearance</span>, <span class="w">impulsiveness</span>, <span class="w">resolve</span>, <span class="w">impulse control</span></p></details></article>
+<article class="kw" id="kw-sunk-cost"><h4>Sunk Cost</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">concorde</span>, <span class="w">loss aversion</span>, <span class="w">cognitive dissonance</span>, <span class="w">rational choice theory</span>, <span class="w">point of no return</span>, <span class="w">gambling</span>, <span class="w">planning fallacy</span>, <span class="w">unwillingness to admit failure</span>, <span class="w">daniel kahneman</span>, <span class="w">Pyrrhic victory</span>, <span class="w">irrecoverable expenditure</span></p></details></article>
+<article class="kw" id="kw-personal-boundaries"><h4>Personal Boundaries</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">enmeshment</span>, <span class="w">assertiveness</span>, <span class="w">individuality</span>, <span class="w">selfhood</span>, <span class="w">gatekeeper</span>, <span class="w">demarcation</span>, <span class="w">limit</span>, <span class="w">intimacy</span>, <span class="w">private</span>, <span class="w">terminus</span>, <span class="w">interpersonal limits</span></p></details></article></section>
+<section id="s9"><h2>9. Misc.</h2><article class="kw" id="kw-negative-liberty"><h4>Negative Liberty</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">isaiah berlin</span>, <span class="w">thomas hobbes</span>, <span class="w">leviathan</span>, <span class="w">positive</span>, <span class="w">freedom</span>, <span class="w">autonomy</span>, <span class="w">unconstrained</span>, <span class="w">unfettered</span>, <span class="w">restraint</span>, <span class="w">bondage</span>, <span class="w">freedom from interference</span></p></details></article>
+<article class="kw" id="kw-rule-of-law"><h4>Rule of Law</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">judicial review</span>, <span class="w">natural law</span>, <span class="w">legislation</span>, <span class="w">statute</span>, <span class="w">jurisprudence</span>, <span class="w">despotism</span>, <span class="w">constitution</span>, <span class="w">divine right of kings</span>, <span class="w">habeas corpus</span>, <span class="w">due process</span>, <span class="w">supremacy of law</span></p></details></article>
+<article class="kw" id="kw-counterdependency"><h4>Counterdependency</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">narcissism</span>, <span class="w">attachment theory</span>, <span class="w">depression</span>, <span class="w">grandiosity</span>, <span class="w">selma fraiberg</span>, <span class="w">persona</span>, <span class="w">regression</span>, <span class="w">existential therapy</span>, <span class="w">negative transference</span>, <span class="w">george kelly</span>, <span class="w">defensive self-sufficiency</span></p></details></article>
+<article class="kw" id="kw-codependency"><h4>Codependency</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">al-anon</span>, <span class="w">alcoholism</span>, <span class="w">timmen l. cermak</span>, <span class="w">karen horney</span>, <span class="w">assertiveness</span>, <span class="w">denial</span>, <span class="w">attachment theory</span>, <span class="w">dysfunctional family</span>, <span class="w">neediness</span>, <span class="w">individuation</span>, <span class="w">relational overdependence</span></p></details></article>
+<article class="kw" id="kw-counterfactual-thinking"><h4>Counterfactual Thinking</h4>
+<details open><summary>Related words (11)</summary><p class="rel"><span class="w">regret</span>, <span class="w">hypothetical</span>, <span class="w">conditional</span>, <span class="w">rumination</span>, <span class="w">retrospect</span>, <span class="w">speculation</span>, <span class="w">metacognition</span>, <span class="w">reasoning</span>, <span class="w">fictitious</span>, <span class="w">unreality</span>, <span class="w">what-if reasoning</span></p></details></article></section>
+</main><a class="top" href="#top">↑ Top</a>
+<script>
+(function(){
+  var items=[];
+  document.querySelectorAll("article.kw>h4").forEach(function(h){
+    var name="";
+    h.childNodes.forEach(function(n){if(n.nodeType===3)name+=n.textContent;});
+    name=name.replace(/\s+/g," ").trim();
+    if(name)items.push({t:name,el:h});
+  });
+  document.querySelectorAll("span.w").forEach(function(s){
+    var name=s.textContent.replace(/\s+/g," ").trim();
+    if(name)items.push({t:name,el:s});
+  });
+  var input=document.getElementById("gl-q"),msg=document.getElementById("gl-msg"),sug=document.getElementById("gl-sug"),form=document.getElementById("gl-search");
+  var lastQ="",lastIdx=-1,timer=0;
+  function norm(s){return s.replace(/\s+/g," ").trim().toLowerCase();}
+  function groups(q){
+    var exact=[],pref=[];
+    for(var i=0;i<items.length;i++){
+      var n=norm(items[i].t);
+      if(n===q)exact.push(i);
+      else if(q&&n.indexOf(q)===0)pref.push(i);
+    }
+    return {exact:exact,pref:pref};
+  }
+  function suggestions(q){
+    var g=groups(q),seen={},out=[];
+    function add(i){var k=norm(items[i].t);if(seen[k])return;seen[k]=1;out.push(items[i].t);}
+    g.exact.forEach(add);g.pref.forEach(add);
+    return out.slice(0,8);
+  }
+  function paint(list){
+    sug.innerHTML="";
+    if(!list.length){sug.hidden=true;input.setAttribute("aria-expanded","false");return;}
+    list.forEach(function(label){
+      var li=document.createElement("li"),b=document.createElement("button");
+      b.type="button";b.textContent=label;b.setAttribute("role","option");
+      b.addEventListener("click",function(){input.value=label;sug.hidden=true;jump(label);});
+      li.appendChild(b);sug.appendChild(li);
+    });
+    sug.hidden=false;input.setAttribute("aria-expanded","true");
+  }
+  function go(i){
+    var el=items[i].el,det=el.closest("details");
+    if(det)det.open=true;
+    document.querySelectorAll(".gl-hit").forEach(function(e){e.classList.remove("gl-hit");});
+    el.classList.add("gl-hit");
+    requestAnimationFrame(function(){requestAnimationFrame(function(){el.scrollIntoView({block:"center",behavior:"smooth"});});});
+    clearTimeout(timer);timer=setTimeout(function(){el.classList.remove("gl-hit");},1700);
+  }
+  function jump(raw){
+    var q=norm(raw);
+    msg.hidden=true;
+    if(!q){paint([]);return;}
+    var g=groups(q);
+    if(!g.exact.length&&!g.pref.length){paint([]);document.querySelectorAll(".gl-hit").forEach(function(e){e.classList.remove("gl-hit");});msg.hidden=false;return;}
+    var list=g.exact.length?g.exact:g.pref;
+    if(q===lastQ)lastIdx=(lastIdx+1)%list.length;else lastIdx=0;
+    lastQ=q;
+    paint(suggestions(q));
+    go(list[lastIdx]);
+  }
+  input.addEventListener("input",function(){
+    var q=norm(input.value);
+    msg.hidden=true;lastQ="";lastIdx=-1;
+    if(!q){paint([]);return;}
+    var g=groups(q),list=suggestions(q);
+    paint(list);
+    if(g.exact.length){lastQ=q;lastIdx=0;go(g.exact[0]);}
+    else if(!list.length){document.querySelectorAll(".gl-hit").forEach(function(e){e.classList.remove("gl-hit");});msg.hidden=false;}
+  });
+  form.addEventListener("submit",function(e){e.preventDefault();jump(input.value);});
+})();
+</script>
+</body></html>
